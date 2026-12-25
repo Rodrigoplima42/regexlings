@@ -1,0 +1,5 @@
+As alternativas de agora são "Sr" sozinho e "Sra. Lima".
+~
+Só Sr e Sra são alternativas. O resto vale para os dois.
+~
+A linha certa é: padrao = r"(Sr|Sra)\. Lima"

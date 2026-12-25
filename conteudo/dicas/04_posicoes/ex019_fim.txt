@@ -1,0 +1,3 @@
+Em "praia.jpg.exe", o .jpg não está no fim.
+~
+O $ vai depois de tudo.

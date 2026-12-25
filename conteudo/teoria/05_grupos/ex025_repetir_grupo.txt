@@ -1,0 +1,21 @@
+O grupo como um símbolo só
+
+Para a repetição, um grupo inteiro conta como uma coisa. A cada volta, o
+padrão de dentro é tentado de novo, e o texto pode ser outro:
+
+    padrão  (\d[a-z])+
+    texto   1a2b3c
+    acha    1a2b3c
+
+Com isso se descreve uma lista: um item e, depois, zero ou mais vezes um
+separador com outro item.
+
+    padrão  \w+(, \w+)*
+    texto   pão, queijo, café!
+    acha    pão, queijo, café
+
+Vale a pena guardar esse desenho, porque ele aparece em todo canto.
+
+Onde se erra: achar que o formato garante o valor. Um padrão para endereços
+IP feito com \d+ aceita 999.999.999.999, que não existe. Conferir se cada
+número vai até 255 é trabalho para o Python, depois de achar.

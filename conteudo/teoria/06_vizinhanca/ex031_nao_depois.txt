@@ -1,0 +1,28 @@
+A condição contrária
+
+Aqui o padrão só serve se aquilo não vier. Ela também aceita o fim do texto,
+porque ali não vem nada. Uma classe invertida recusaria, já que exige um
+símbolo:
+
+    padrão  sol(?!o)
+    texto   sol
+    acha    sol
+    padrão  sol[^o]
+    texto   sol
+    acha    nada
+
+Antes de um \w+ , ela serve para excluir uma palavra:
+
+    padrão  \b(?!não\b)\w+
+    texto   sim não talvez
+    acha    sim, talvez
+
+Onde se erra: pôr a condição depois de uma repetição. Ela devolve um símbolo
+e dá um jeito de caber. Aqui, "1" não tem kg logo depois:
+
+    padrão  \d+(?! kg)
+    texto   10 kg
+    acha    1
+    padrão  \d+\b(?! kg)
+    texto   10 kg
+    acha    nada

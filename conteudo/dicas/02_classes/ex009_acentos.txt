@@ -1,0 +1,5 @@
+O padrão achou "mel". O que "pão" e "chá" têm de diferente?
+~
+Cada par de colchetes pode ter duas faixas, uma depois da outra: a-z e à-ú.
+~
+Cada letra vira [a-zà-ú], e são três letras.

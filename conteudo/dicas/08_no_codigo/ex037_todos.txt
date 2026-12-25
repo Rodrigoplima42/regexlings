@@ -1,0 +1,5 @@
+A lista trouxe só a letra que está nos parênteses.
+~
+Os parênteses só servem para agrupar. Como dizer que não é para guardar?
+~
+Use (?:a|e|i) no lugar de (a|e|i). Colchetes também servem: [aei]

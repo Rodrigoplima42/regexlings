@@ -1,0 +1,5 @@
+O ponto aceita qualquer símbolo. Aqui, só dois servem.
+~
+Troque o ponto por colchetes com as duas letras possíveis.
+~
+A linha certa é: padrao = r"menin[oa]"

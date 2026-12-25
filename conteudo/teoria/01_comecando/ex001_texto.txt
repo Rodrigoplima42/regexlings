@@ -1,0 +1,21 @@
+O que uma regex faz
+
+A regex percorre o texto da esquerda para a direita. Em cada lugar, tenta
+encaixar o padrão. Se conseguir, anota o trecho e continua a partir do fim
+dele. Se não, anda um símbolo e tenta de novo.
+
+    padrão  ana
+    texto   banana
+    acha    ana
+
+Só uma vez: o segundo "ana" de "banana" usa uma letra do primeiro, que já
+foi gasta.
+
+Regex não é só do Python. Ela está na busca dos editores de código, em
+comandos como o grep e em quase todas as linguagens. O que muda de um lugar
+para outro é pouco, e a teoria avisa quando for o caso.
+
+Onde se erra: usar regex sem precisar. Para saber se um texto fixo está em
+outro, o próprio Python já basta:
+
+    "lua" in "a lua e o sol"    # True

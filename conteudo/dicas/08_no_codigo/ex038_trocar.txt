@@ -1,0 +1,5 @@
+Os traços já estão certos. Falta a ordem.
+~
+O ano é o grupo 3, e precisa vir primeiro.
+~
+O texto novo é: r"\3-\2-\1"

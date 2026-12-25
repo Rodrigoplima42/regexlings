@@ -1,0 +1,23 @@
+Como nasce uma regex grande
+
+Ninguém escreve um padrão longo de uma vez. Comece por um pedaço que já ache
+algo, confira nas marcas e acrescente o seguinte. Quando parar de achar, a
+culpa é do último pedaço.
+
+Descrever colunas é mais fácil dizendo o que não há nelas. Uma palavra sem
+espaços é \S+ :
+
+    padrão  ^(\S+) \S+ (\S+)
+    texto   ana 27 recife pe
+    guarda  ana | recife
+
+E lembre que há vida fora da regex. Se as colunas são simples, separar
+basta:
+
+    "ana 27 recife pe".split(" ", 2)    # ['ana', '27', 'recife pe']
+
+Para JSON, CSV e HTML, use os módulos que já existem. Regex é para textos
+sem um dono do formato.
+
+Onde se erra: parar de testar cedo. Junte à lista de testes cada texto que
+já enganou o padrão, como a terceira linha deste exercício.

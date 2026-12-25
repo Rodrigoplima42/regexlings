@@ -1,0 +1,4 @@
+Em "girassol", o que vem antes do sol é uma letra. Em "solo", o que vem
+depois.
+~
+Ponha um \b de cada lado da palavra.

@@ -1,0 +1,20 @@
+Uma lista de achados
+
+O que a re.findall devolve depende dos grupos. Sem nenhum, os trechos. Com
+um, o que ele guardou. Com dois ou mais, uma tupla para cada trecho:
+
+    re.findall(r"\w\d", "a1 b2")        # ['a1', 'b2']
+    re.findall(r"(\w)\d", "a1 b2")      # ['a', 'b']
+    re.findall(r"(\w)(\d)", "a1 b2")    # [('a', '1'), ('b', '2')]
+
+A re.finditer não tem essa surpresa. Ela dá os mesmos objetos da re.search,
+um de cada vez, com o trecho, os grupos e a posição:
+
+    [m[0] for m in re.finditer(r"(\w)\d", "a1 b2")]    # ['a1', 'b2']
+
+E a re.split faz o contrário: devolve o que há entre os achados.
+
+    re.split(r"[;,] *", "a, b;c")    # ['a', 'b', 'c']
+
+Onde se erra: acrescentar parênteses a um padrão que já funcionava e só
+descobrir depois que a lista mudou.

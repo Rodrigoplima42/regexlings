@@ -1,0 +1,27 @@
+Pegar e devolver
+
+Uma repetição gulosa leva tudo o que pode. Depois, se o resto do padrão não
+couber, devolve um símbolo por vez até caber. A preguiçosa faz o caminho
+inverso: leva o mínimo e aumenta aos poucos. O ? funciona depois de qualquer
+repetição:
+
+    padrão  \d{2,4}
+    texto   12345
+    acha    1234
+    padrão  \d{2,4}?
+    texto   12345
+    acha    12, 34
+
+Preguiçosa não quer dizer "o menor trecho possível". O começo não muda: é o
+primeiro lugar em que dá certo.
+
+    padrão  a.+?z
+    texto   a a z
+    acha    a a z
+
+Onde se erra: terminar o padrão com uma repetição preguiçosa. Como nada vem
+depois, o mínimo sempre basta:
+
+    padrão  \d+?
+    texto   2026
+    acha    2, 0, 2, 6

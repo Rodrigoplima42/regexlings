@@ -1,0 +1,22 @@
+Contar
+
+As chaves evitam escrever a mesma coisa várias vezes: \d{4} é o mesmo que
+\d\d\d\d . Com elas, dá para descrever um formato fixo, como o das placas de
+carro novas:
+
+    padrão  [A-Z]{3}\d[A-Z]\d{2}
+    texto   placa BRA2E19
+    acha    BRA2E19
+
+O número diz quantos símbolos gastar, e não o que há em volta. O padrão não
+se importa se sobrou algo:
+
+    padrão  \d{3}
+    texto   12345
+    acha    123
+
+Para exigir que não sobre nada, é preciso prender as pontas, com o que você
+verá nos exercícios 18 a 21.
+
+Onde se erra: ler \d{3} como "um número de três algarismos". É "três
+algarismos seguidos", mesmo que façam parte de um número maior.

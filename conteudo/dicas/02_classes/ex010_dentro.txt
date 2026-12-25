@@ -1,0 +1,5 @@
+O Python leu +-* como uma faixa, do + até o * .
+~
+Tire o traço do meio e ponha-o em uma das pontas.
+~
+Uma linha certa é: padrao = r"[+*/-]"

@@ -1,0 +1,5 @@
+O padrão acha um apelido dentro do texto. Aqui, o texto todo precisa ser um.
+~
+Prenda o padrão nas duas pontas.
+~
+A linha certa é: padrao = r"^[a-z]{3,10}$"

@@ -1,0 +1,5 @@
+A segunda palavra de agora pode ser qualquer uma. Devia ser igual à primeira.
+~
+Troque o segundo \w+ pelo que o primeiro grupo guardou.
+~
+A linha certa é: padrao = r"\b(\w+) \1\b"

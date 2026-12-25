@@ -1,0 +1,5 @@
+O padrão já aceita uma letra e um número. As faixas é que são grandes demais.
+~
+A primeira faixa vai de a até h. E a segunda?
+~
+A linha certa é: padrao = r"[a-h][1-8]"

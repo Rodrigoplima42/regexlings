@@ -1,0 +1,27 @@
+O que fica guardado
+
+Os grupos são numerados pela ordem dos parênteses que abrem, mesmo que um
+esteja dentro do outro:
+
+    padrão  ((\w)\w+) (\w+)
+    texto   ana lima
+    guarda  ana | a | lima
+
+No Python, o resultado da busca se lê como uma lista em que 0 é o trecho
+inteiro:
+
+    achado = re.search(r"(\w+)-(\w+)", "vento sul-leste")
+    achado[0]          # 'sul-leste'
+    achado[2]          # 'leste'
+    achado.groups()    # ('sul', 'leste')
+
+Um grupo que não participou vale None, e não um texto vazio:
+
+    re.search(r"(a)|(b)", "b").groups()    # (None, 'b')
+
+Onde se erra: deixar a repetição do lado de fora. O grupo é regravado a cada
+volta, e só sobra a última:
+
+    padrão  (\d){2}
+    texto   42
+    guarda  2

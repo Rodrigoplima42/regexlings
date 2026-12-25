@@ -1,0 +1,5 @@
+Sem a opção, a regex procura também os espaços e os comentários.
+~
+Depois das três aspas que fecham o padrão, ponha uma vírgula e a opção.
+~
+O final fica: """, re.VERBOSE)

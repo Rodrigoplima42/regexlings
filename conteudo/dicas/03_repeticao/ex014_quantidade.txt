@@ -1,0 +1,5 @@
+O padrão para nos cinco primeiros algarismos. Falta descrever o resto.
+~
+Depois vêm um traço e \d três vezes.
+~
+A linha certa é: padrao = r"\d{5}-\d{3}"

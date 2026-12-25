@@ -1,0 +1,5 @@
+O {3} precisa repetir o ponto e o número juntos.
+~
+Ponha parênteses em volta de \.\d+ e deixe o {3} do lado de fora.
+~
+A linha certa é: padrao = r"\d+(\.\d+){3}"

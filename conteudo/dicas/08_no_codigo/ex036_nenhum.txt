@@ -1,0 +1,5 @@
+No segundo teste, achado vale None.
+~
+Antes do return, confira com um if se achado é None.
+~
+As linhas que faltam são: if achado is None: e, dentro dele, return "nenhum"

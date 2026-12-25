@@ -1,0 +1,3 @@
+O padrão acha exatamente o contrário do que devia.
+~
+Falta um ^ logo depois do colchete que abre.

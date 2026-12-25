@@ -1,0 +1,3 @@
+O texto certo já está no padrão. Falta dizer onde ele precisa estar.
+~
+O ^ vai antes de tudo.

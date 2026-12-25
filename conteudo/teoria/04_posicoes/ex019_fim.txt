@@ -1,0 +1,27 @@
+O fim, com uma exceção
+
+No Python, o $ tem uma tolerância: aceita também o lugar logo antes de um
+fim de linha, se ele for a última coisa do texto. É útil ao ler arquivos, em
+que toda linha termina assim.
+
+    padrão  a$
+    texto   a\n
+    acha    a
+
+O \Z não tem essa tolerância. É o fim, e pronto:
+
+    padrão  a\Z
+    texto   a\n
+    acha    nada
+
+No JavaScript, o $ já é rigoroso, e o \Z não existe.
+
+Onde se erra: procurar o cifrão sem a barra. Sem ela, o padrão pede o fim do
+texto e, depois dele, mais alguma coisa, o que nunca acontece.
+
+    padrão  $\d+
+    texto   US$50
+    acha    nada
+    padrão  \$\d+
+    texto   US$50
+    acha    $50

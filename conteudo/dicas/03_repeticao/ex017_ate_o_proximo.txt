@@ -1,0 +1,5 @@
+Entre as duas aspas pode vir qualquer símbolo, menos um. Qual?
+~
+Troque o ponto por colchetes que aceitam tudo menos as aspas: [^"]
+~
+A linha certa é: padrao = r'"[^"]*"'

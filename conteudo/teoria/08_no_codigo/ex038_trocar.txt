@@ -1,0 +1,21 @@
+Trocar com memória
+
+O texto novo da re.sub não é um padrão. Nele, o ponto é um ponto e o + é um
++ . Só a barra é especial, para chamar os grupos. Se logo depois vier um
+algarismo, a forma longa evita a confusão:
+
+    re.sub(r"(\d)", r"\g<1>0", "7")    # '70'
+
+Com nomes, é \g<nome>.
+
+No lugar do texto novo, pode ir uma função. Ela recebe cada achado e devolve
+o que pôr ali:
+
+    dobrar = lambda achado: str(int(achado[0]) * 2)
+    re.sub(r"\d+", dobrar, "3 e 5")    # '6 e 10'
+
+No JavaScript e na busca de editores como o VS Code, os grupos são $1 e $2.
+No Python, "$1" é só um cifrão e um 1.
+
+Onde se erra: chamar re.sub e continuar usando o texto antigo. Ela não muda
+o original, porque textos em Python não mudam. O resultado é um texto novo.

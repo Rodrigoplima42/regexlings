@@ -1,0 +1,3 @@
+Do jeito que está, o padrão procura os dois, um depois do outro.
+~
+Troque o espaço pela barra em pé, sem espaço em volta dela.

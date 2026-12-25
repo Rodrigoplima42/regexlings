@@ -1,0 +1,5 @@
+Sem a barra, d é só a letra d.
+~
+Cada d precisa de uma barra invertida antes. O h é um h mesmo.
+~
+A linha certa é: padrao = r"\d\dh\d\d"

@@ -1,0 +1,24 @@
+A ordem dos símbolos
+
+Todo símbolo tem um número, e uma faixa vai de um número a outro. Os
+algarismos vêm primeiro, depois as maiúsculas e só então as minúsculas:
+
+    ord("0"), ord("A"), ord("a")    # (48, 65, 97)
+
+Entre o Z e o a há seis símbolos que não são letras, e por isso [A-z] é uma
+armadilha:
+
+    padrão  [A-z]
+    texto   a_Z
+    acha    a, _, Z
+
+O certo são duas faixas: [A-Za-z].
+
+Onde se erra: pensar em números, e não em símbolos. [1-12] não vai de 1 a
+12. É a faixa de 1 a 1, junto com o 2:
+
+    padrão  [1-12]
+    texto   12 e 3
+    acha    1, 2
+
+Uma classe vale por um símbolo, e 12 tem dois.

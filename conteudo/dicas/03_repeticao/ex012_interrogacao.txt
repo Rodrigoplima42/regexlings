@@ -1,0 +1,5 @@
+O que é opcional aqui é o traço.
+~
+O ? fica depois do que é opcional, e não antes.
+~
+A linha certa é: padrao = r"e-?mail"

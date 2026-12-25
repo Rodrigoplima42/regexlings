@@ -1,0 +1,19 @@
+Nada é aproximado
+
+A comparação é símbolo por símbolo, sem boa vontade. Dois textos podem até
+parecer iguais na tela e não ser. O espaço de um site, por exemplo, às vezes
+é outro caractere, feito para não quebrar a linha:
+
+    "a b" == "a\xa0b"    # False
+
+Com os acentos acontece também. O é pode ser um símbolo só, ou um e seguido
+de um acento solto, que se desenha por cima:
+
+    len("é")          # 1
+    len("e\u0301")    # 2
+
+Se um padrão com acento não acha o que está na sua frente, pode ser isso. O
+módulo unicodedata junta os dois em um só.
+
+Onde se erra: copiar o texto para o padrão a olho. Copie e cole, e desconfie
+do que não aparece: espaços a mais, tabs e fins de linha.

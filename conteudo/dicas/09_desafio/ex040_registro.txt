@@ -1,0 +1,12 @@
+Comece pequeno: \[ERRO\] com as barras já acha as três vezes em que ele
+aparece.
+~
+Descreva a linha desde o começo: a data, um espaço, a hora, um espaço e o tipo.
+Para o ^ valer em cada linha, ligue o (?m).
+~
+A data e a hora não têm espaços, então cada uma pode ser \S+ . Ponha
+parênteses só na hora.
+~
+Depois do tipo vêm um espaço e a mensagem, que vai até o fim da linha: (.+)$
+~
+A linha certa é: padrao = r"(?m)^\S+ (\S+) \[ERRO\] (.+)$"

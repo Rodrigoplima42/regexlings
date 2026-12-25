@@ -1,0 +1,5 @@
+O que o * deveria repetir? O enunciado diz de que é feito o nome.
+~
+Ponha \w antes do * . E o ponto, é um ponto ou um símbolo qualquer?
+~
+A linha certa é: padrao = r"\w*\.txt"

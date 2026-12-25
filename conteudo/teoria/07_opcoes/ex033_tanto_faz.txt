@@ -1,0 +1,22 @@
+As opções
+
+Uma opção muda as regras do padrão inteiro. Cada uma tem uma letra e um nome
+no módulo re:
+
+- i, IGNORECASE: maiúsculas e minúsculas são iguais.
+- m, MULTILINE: ^ e $ valem em cada linha.
+- s, DOTALL: o ponto aceita também o fim de linha.
+- x, VERBOSE: espaços e comentários não contam.
+
+Dá para juntar, como em (?im). E dá para ligar em um pedaço só:
+
+    padrão  (?i:sr)\. Lima
+    texto   SR. Lima e sr. lima
+    acha    SR. Lima
+
+O i funciona com acentos, mas não os ignora: ç e Ç são iguais, e ç e c não.
+
+Onde se erra: passar a opção sem o nome para a re.sub. O quarto valor dela é
+quantas trocas fazer, e não a opção. Use flags= :
+
+    re.sub(r"a", "o", "AaAa", flags=re.IGNORECASE)    # 'oooo'

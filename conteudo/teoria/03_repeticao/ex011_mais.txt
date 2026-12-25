@@ -1,0 +1,23 @@
+O que exatamente se repete
+
+O + vale para uma coisa só, a que vem logo antes dele: um símbolo, uma
+classe ou um grupo.
+
+    padrão  ab+
+    texto   abab abbb
+    acha    ab, ab, abbb
+
+O a apareceu uma vez em cada trecho. Só o b se repetiu.
+
+Repetir uma classe não é repetir o mesmo símbolo. A cada volta, qualquer um
+da lista serve:
+
+    padrão  [a-z]+
+    texto   casa 12 rua
+    acha    casa, rua
+
+Uma repetição leva o máximo que consegue. Por isso o resultado é "casa", e
+não c, a, s, a.
+
+Onde se erra: esquecer que + exige pelo menos um. Se o pedaço puder faltar,
+o sinal é outro: o ? ou o * dos próximos dois exercícios.

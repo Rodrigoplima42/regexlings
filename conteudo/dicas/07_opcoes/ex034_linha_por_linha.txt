@@ -1,0 +1,5 @@
+O padrão achou só o primeiro item. Por que o segundo ficou de fora?
+~
+Para o ^ , o texto só tem um começo. Ligue a opção que muda isso.
+~
+A linha certa é: padrao = r"(?m)^- \w+"

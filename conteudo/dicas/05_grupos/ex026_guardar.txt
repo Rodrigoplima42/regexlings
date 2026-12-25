@@ -1,0 +1,5 @@
+O padrão já acha os horários. Falta dizer o que guardar.
+~
+Ponha um par de parênteses em volta da hora e outro em volta dos minutos.
+~
+A linha certa é: padrao = r"(\d{2})h(\d{2})"

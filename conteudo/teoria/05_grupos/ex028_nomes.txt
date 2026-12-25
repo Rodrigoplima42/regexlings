@@ -1,0 +1,18 @@
+Um nome em vez de um número
+
+Um nome continua certo quando alguém acrescenta outro grupo, e conta a quem
+lê o que se quer guardar:
+
+    achado = re.search(r"(?P<hora>\d+)h(?P<minuto>\d+)", "às 8h30")
+    achado["hora"]        # '8'
+    achado.groupdict()    # {'hora': '8', 'minuto': '30'}
+
+O grupo também continua tendo número, e achado[1] é a mesma hora.
+
+O P é de Python, onde os nomes apareceram primeiro. Outras linguagens, como
+o JavaScript e o Java, adotaram a ideia sem ele, e escrevem (?<hora>\d+). O
+Python não aceita essa forma, e o JavaScript não aceita a do Python.
+
+Onde se erra: usar o mesmo nome em duas alternativas. No Python, cada nome
+só pode aparecer uma vez no padrão, mesmo que as duas nunca aconteçam
+juntas.

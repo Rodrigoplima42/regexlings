@@ -1,0 +1,19 @@
+O asterisco do terminal
+
+O terminal e a regex usam os mesmos símbolos com sentidos diferentes. No
+terminal, * é "qualquer coisa" e ? é "um símbolo qualquer". Na regex, os
+dois só dizem quantas vezes repetir. "Qualquer coisa" é o ponto repetido:
+
+    padrão  a.*z
+    texto   de a até z.
+    acha    a até z
+
+Zero vezes também vale, e isso tem uma consequência estranha: um padrão só
+com * acha o vazio em todo lugar onde não há o que ele procura.
+
+    re.findall(r"x*", "ab")    # ['', '', '']
+
+Foram três: antes do a, antes do b e no fim.
+
+Onde se erra: usar * quando pelo menos um é obrigatório. Se um número
+precisa ter algum algarismo, é \d+ , e não \d* .

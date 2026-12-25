@@ -1,0 +1,24 @@
+Duas opções que se confundem
+
+O m e o s falam de linhas, mas mudam coisas diferentes. O m mexe em ^ e $ .
+O s mexe no ponto. Um não liga o outro.
+
+    padrão  (?m)\w+$
+    texto   um dois\ntrês quatro
+    acha    dois, quatro
+    padrão  (?s)dois.três
+    texto   um dois\ntrês quatro
+    acha    dois\ntrês
+
+Mesmo com o m, \A e \Z continuam sendo as pontas do texto inteiro:
+
+    padrão  (?m)\A\w+
+    texto   um\ndois
+    acha    um
+
+Onde se erra: esquecer que \s aceita o fim de linha. Um \s+ entre duas
+palavras pode juntar o fim de uma linha com o começo da outra:
+
+    padrão  um\s+dois
+    texto   um\ndois
+    acha    um\ndois

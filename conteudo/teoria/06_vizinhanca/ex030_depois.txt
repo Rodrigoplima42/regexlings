@@ -1,0 +1,25 @@
+Olhar sem levar
+
+Esta condição não gasta símbolos, como ^ e \b . A regex espia, confere e
+volta para onde estava. Por isso o mesmo símbolo pode ser espiado e depois
+achado:
+
+    padrão  \d(?=\d)
+    texto   123
+    acha    1, 2
+
+Como ela não sai do lugar, dá para pôr várias seguidas. É assim que se pede
+uma senha com um algarismo, uma maiúscula e pelo menos 8 símbolos:
+
+    padrão  ^(?=.*\d)(?=.*[A-Z]).{8,}$
+    texto   Segredo2026
+    acha    Segredo2026
+    texto   segredo2026
+    acha    nada
+
+Onde se erra: continuar o padrão como se ela tivesse avançado. Depois de
+espiar o b, a regex ainda está antes dele:
+
+    padrão  a(?=b)c
+    texto   abc
+    acha    nada

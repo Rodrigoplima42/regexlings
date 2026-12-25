@@ -1,0 +1,24 @@
+Quando a regex explode
+
+Se um padrão não cabe, a regex volta atrás e tenta dividir o texto de outro
+jeito. Quase sempre são poucos jeitos. Com uma repetição dentro de outra,
+são muitos: três letras se dividem entre (a+)+ de 4 maneiras, e trinta, de
+mais de 500 milhões.
+
+    2 ** (3 - 1), 2 ** (30 - 1)    # (4, 536870912)
+
+Isso já derrubou sites. Em 2019, uma regex assim tirou do ar por cerca de
+meia hora a Cloudflare, por onde passa boa parte da internet.
+
+A defesa é não repetir algo que já se repete com os mesmos símbolos. O
+Python 3.11 trouxe outra: com um + a mais, a repetição não devolve nada.
+
+    padrão  a++a
+    texto   aaa
+    acha    nada
+
+Em Go e em Rust, a regex padrão nunca explode. Em troca, elas não têm \1 nem
+as condições de espiar.
+
+Onde se erra: testar só com textos que o padrão aceita. A explosão acontece
+nos que ele recusa.

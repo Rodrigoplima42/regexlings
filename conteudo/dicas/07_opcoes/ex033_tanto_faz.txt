@@ -1,0 +1,5 @@
+Não é preciso escrever as três formas. Há uma opção para isso.
+~
+A opção é a primeira coisa do padrão, logo depois da aspa.
+~
+A linha certa é: padrao = r"(?i)brasil"

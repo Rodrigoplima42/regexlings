@@ -1,0 +1,5 @@
+O que não pode vir logo depois de "real"?
+~
+Acrescente (?! ) no fim, com o resto da palavra dentro.
+~
+A linha certa é: padrao = r"real(?!mente)"

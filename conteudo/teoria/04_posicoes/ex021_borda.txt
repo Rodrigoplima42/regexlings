@@ -1,0 +1,27 @@
+Onde a palavra acaba
+
+O \b é um lugar, como ^ e $ . Ele fica entre um \w e algo que não é \w, ou
+entre um \w e uma ponta do texto. O \B é o contrário: um lugar que não é
+borda.
+
+    padrão  \Bar
+    texto   ar, mar e arte
+    acha    ar
+
+O único "ar" achado foi o de "mar", o que não começa uma palavra.
+
+O traço não é \w, então há uma borda ao lado dele:
+
+    padrão  \bguarda\b
+    texto   guarda-chuva
+    acha    guarda
+
+No Python, as letras com acento contam como \w. No JavaScript, não, e o \b
+parte "pé" no meio.
+
+Onde se erra: pôr \b ao lado de um símbolo. Depois do último + de "C++" vem
+um espaço, e entre dois símbolos que não são \w não há borda:
+
+    padrão  \bC\+\+\b
+    texto   uso C++ aqui
+    acha    nada

@@ -1,0 +1,21 @@
+O curinga
+
+O ponto aceita qualquer símbolo, com uma exceção: o fim de linha.
+
+    padrão  a.b
+    texto   a-b
+    acha    a-b
+    texto   a\nb
+    acha    nada
+
+A opção (?s), no começo, tira essa exceção:
+
+    padrão  (?s)a.b
+    texto   a\nb
+    acha    a\nb
+
+Ele vale por exatamente um símbolo, nunca por nenhum. Para "um símbolo ou
+nenhum", é preciso uma repetição, que aparece no exercício 12.
+
+Onde se erra: usar o ponto por preguiça. Se ali só pode vir uma letra, diga
+isso. Quanto mais o padrão aceita, mais ele acha o que você não queria.

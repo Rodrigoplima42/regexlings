@@ -1,0 +1,23 @@
+Todas são a mesma
+
+As outras repetições são apelidos das chaves: ? é {0,1}, * é {0,} e + é
+{1,}. As chaves servem para o que não tem apelido.
+
+    padrão  \d{2,3}
+    texto   1 22 333 4444
+    acha    22, 333, 444
+
+Do 4444 saiu um pedaço de três, e o algarismo que sobrou não chega ao
+mínimo.
+
+No Python, também dá para dizer só o máximo: {,3} é "até três". No
+JavaScript, isso não é uma repetição, e {0,3} funciona nos dois.
+
+Onde se erra: pôr um espaço depois da vírgula. O Python não reclama. Ele
+entende que você procura as próprias chaves:
+
+    padrão  a{2, 4}
+    texto   aaa
+    acha    nada
+    texto   a{2, 4}
+    acha    a{2, 4}

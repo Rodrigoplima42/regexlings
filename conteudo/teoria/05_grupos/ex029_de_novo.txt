@@ -1,0 +1,20 @@
+Lembrar enquanto procura
+
+O \1 é uma memória curta: vale pelo texto que o grupo 1 acabou de guardar, e
+não pelo padrão dele. Aqui ele acha letras dobradas:
+
+    padrão  (\w)\1
+    texto   carro e passo
+    acha    rr, ss
+
+Um bom uso é exigir que feche com o mesmo sinal que abriu. As aspas duplas
+do meio não atrapalham, porque a simples é que está guardada:
+
+    padrão  (["']).*?\1
+    texto   diga 'a "b" c' já
+    acha    'a "b" c'
+
+Com um grupo com nome, a forma é (?P=nome).
+
+Onde se erra: esquecer o r antes das aspas. Sem ele, "\1" vira o caractere
+de número 1, invisível, e o padrão deixa de achar sem dar erro.

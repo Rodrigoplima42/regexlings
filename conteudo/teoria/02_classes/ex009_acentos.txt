@@ -1,0 +1,28 @@
+As letras que ficam de fora
+
+As letras acentuadas têm números bem mais altos que os das outras, e por
+isso a faixa a-z não passa por elas:
+
+    ord("z"), ord("à"), ord("ç"), ord("ú")    # (122, 224, 231, 250)
+
+De à até ú cabem todas as do português. De brinde, vem o sinal de divisão,
+que mora no meio delas:
+
+    padrão  [à-ú]
+    texto   avó ÷ 2
+    acha    ó, ÷
+
+As maiúsculas têm a própria faixa, de À até Ú.
+
+Para aceitar letras de qualquer língua, há um truque com \W, que é tudo o
+que não é \w. Leia de dentro para fora: não é um símbolo estranho, nem um
+algarismo, nem o _ .
+
+    padrão  [^\W\d_]
+    texto   é 7_ç
+    acha    é, ç
+
+Outras linguagens têm \p{L} para isso. O módulo re do Python não tem.
+
+Onde se erra: testar só com nomes sem acento. O programa funciona com Ana e
+Bruno, e quebra com João.

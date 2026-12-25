@@ -1,0 +1,23 @@
+O contrário de uma classe
+
+[^b] não quer dizer "nada" nem "sem b". Quer dizer "um símbolo, que não seja
+b". Sempre há um símbolo ali:
+
+    padrão  a[^b]
+    texto   ab ac a
+    acha    ac
+
+O último a ficou de fora: depois dele o texto acaba, e não há símbolo para
+gastar.
+
+O ^ só inverte se for o primeiro. Em outro lugar, é um símbolo comum:
+
+    padrão  [b^]
+    texto   a^b
+    acha    ^, b
+
+Uma classe invertida aceita até o fim de linha, que o ponto recusa.
+
+Onde se erra: ler [^ab] como "sem a sequência ab". Ela recusa o a e recusa o
+b, cada um por si. Recusar uma sequência é outra ferramenta, a do exercício
+31.

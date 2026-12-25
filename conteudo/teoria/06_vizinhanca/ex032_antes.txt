@@ -1,0 +1,22 @@
+Olhar para trás
+
+Com as quatro condições, dá para cercar um trecho sem levar nada das bordas.
+Esta acha números de dois algarismos, e só de dois:
+
+    padrão  (?<!\d)\d{2}(?!\d)
+    texto   12 345 67
+    acha    12, 67
+
+Para trás, o Python precisa saber quantos símbolos voltar, então o tamanho
+tem de ser fixo. Um + ali dá o erro "look-behind requires fixed-width
+pattern". O JavaScript não tem esse limite.
+
+Muitas vezes, um grupo resolve com menos esforço. Em vez de esconder o
+começo, deixe-o no trecho e guarde só o que interessa:
+
+    padrão  nota (\d+)
+    texto   nota 9
+    guarda  9
+
+Onde se erra: esquecer que o espaço também conta. Se há um entre a condição
+e o que você procura, ele precisa estar em um dos dois.

@@ -1,0 +1,5 @@
+O km precisa estar lá, mas não pode sair no resultado.
+~
+Ponha o espaço e o km dentro de (?= )
+~
+A linha certa é: padrao = r"\d+(?= km)"

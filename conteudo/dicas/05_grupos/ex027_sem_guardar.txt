@@ -1,0 +1,5 @@
+O primeiro par de parênteses só existe por causa da barra em pé.
+~
+Ponha ?: logo depois do primeiro parêntese que abre.
+~
+A linha certa é: padrao = r"(?:R|US)\$ (\d+)"

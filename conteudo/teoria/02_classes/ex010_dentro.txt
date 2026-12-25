@@ -1,0 +1,25 @@
+Outra língua lá dentro
+
+Os colchetes têm regras próprias. Quase todos os metacaracteres viram
+símbolos comuns, sem precisar de barra:
+
+    padrão  [().]
+    texto   f(x).
+    acha    (, ), .
+
+Só quatro continuam especiais: o ] , que fecha; a barra invertida; o ^ , se
+for o primeiro; e o - , se estiver entre dois símbolos. Na dúvida, a barra
+resolve qualquer um deles:
+
+    padrão  [\]\-]
+    texto   a-b]
+    acha    -, ]
+
+Os atalhos, como \d e \s, continuam valendo.
+
+Onde se erra: separar as opções com | , como se faz fora dos colchetes. Ali
+dentro, ele é mais um símbolo aceito:
+
+    padrão  [a|b]
+    texto   a|c
+    acha    a, |

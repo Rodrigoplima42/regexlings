@@ -1,0 +1,24 @@
+Parênteses que não contam
+
+Cada grupo que guarda tem um número, e um a mais empurra os seguintes. Quem
+usava o grupo 1 passa a precisar do 2:
+
+    padrão  (a|b)(\d)
+    texto   b7
+    guarda  b | 7
+    padrão  (?:a|b)(\d)
+    texto   b7
+    guarda  7
+
+É um bom costume só guardar o que vai ser usado. Quem lê o padrão sabe que
+os parênteses comuns importam.
+
+Um ( seguido de ? nunca é uma repetição. É o começo de um grupo especial, e
+o que vem depois diz qual. Nos próximos exercícios aparecem outros.
+
+Onde se erra: trocar a ordem e escrever (:?...). Isso é um grupo comum, que
+guarda, e que começa com dois-pontos opcionais. Não dá erro nenhum:
+
+    padrão  (:?a|b)
+    texto   :a
+    guarda  :a

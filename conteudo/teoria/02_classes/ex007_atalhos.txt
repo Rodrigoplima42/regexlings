@@ -1,0 +1,24 @@
+Classes prontas
+
+Os atalhos são classes com nome curto. A maiúscula é sempre o contrário da
+minúscula: \D, \W e \S aceitam o que \d, \w e \s recusam. Eles também servem
+dentro dos colchetes:
+
+    padrão  [\dx]
+    texto   7xa
+    acha    7, x
+
+No Python, \w conhece as letras de todas as línguas, e "pão" é uma palavra
+inteira. No JavaScript, não: lá, \w é só [A-Za-z0-9_], e "pão" se parte em
+dois. A opção (?a) faz o Python agir assim também:
+
+    padrão  \w+
+    texto   pão
+    acha    pão
+    padrão  (?a)\w+
+    texto   pão
+    acha    p, o
+
+O + repete, e é o assunto do exercício 11.
+
+Onde se erra: esquecer a barra. O padrão d+ é válido e procura letras d.

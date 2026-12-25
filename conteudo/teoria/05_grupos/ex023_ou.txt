@@ -1,0 +1,23 @@
+A primeira que servir
+
+As alternativas são tentadas da esquerda para a direita, e vale a primeira
+que couber, e não a maior:
+
+    padrão  a|ab
+    texto   ab
+    acha    a
+    padrão  ab|a
+    texto   ab
+    acha    ab
+
+Por isso, se uma alternativa é o começo de outra, ponha a mais longa antes.
+
+Quando cada opção tem um símbolo só, os colchetes são mais curtos: em vez de
+a|b|c, use [abc].
+
+Onde se erra: pôr espaços em volta da barra para enfeitar. Eles fazem parte
+do padrão, e aqui se procura "sim" com um espaço depois:
+
+    padrão  sim | não
+    texto   sim,não
+    acha    nada

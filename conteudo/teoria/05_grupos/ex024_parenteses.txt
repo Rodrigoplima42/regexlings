@@ -1,0 +1,23 @@
+Quem vem primeiro
+
+Na matemática, a multiplicação vem antes da soma. Na regex, a repetição vem
+primeiro, depois a sequência, e a barra em pé por último. Por isso ab|cd é
+"ab" ou "cd", e não a, depois b ou c, depois d. Para isso, são precisos
+parênteses:
+
+    padrão  a(b|c)d
+    texto   abd, acd e ab
+    acha    abd, acd
+
+As pontas também entram na conta. Este padrão parece conferir se o texto é
+um dos dois, mas diz "começa com sim, ou termina com não":
+
+    padrão  ^sim|não$
+    texto   sim senhor
+    acha    sim
+    padrão  ^(sim|não)$
+    texto   sim senhor
+    acha    nada
+
+Onde se erra: esse último caso, ao validar o que alguém digitou. O padrão
+errado aceita o que é certo, e por isso passa nos testes apressados.

@@ -1,0 +1,5 @@
+Veja nas marcas até onde o padrão foi. Ele devia parar no primeiro > .
+~
+Deixe o + preguiçoso, com um ? logo depois dele.
+~
+A linha certa é: padrao = r"<.+?>"

@@ -1,0 +1,24 @@
+Os símbolos com poder
+
+Os símbolos especiais têm nome, metacaracteres, e são doze:
+
+    . ^ $ * + ? { [ ( ) | \
+
+A barra invertida faz duas coisas opostas. Antes de um símbolo, tira o poder
+dele. Antes de uma letra, costuma dar um: d é a letra d, e \d é qualquer
+algarismo.
+
+    padrão  \(ok\)\?
+    texto   tudo (ok)?
+    acha    (ok)?
+
+Quando o texto a procurar vem de outra pessoa, não dá para saber que
+símbolos há nele. O re.escape põe as barras por você:
+
+    re.escape("1+1=2?")    # '1\\+1=2\\?'
+
+As barras aparecem em dobro porque o Python mostra o texto como você o
+escreveria sem o r.
+
+Onde se erra: esquecer a barra do ponto. O padrão continua funcionando com o
+texto certo, e só aceita coisas a mais. Ninguém nota até ser tarde.

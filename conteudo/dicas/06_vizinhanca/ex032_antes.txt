@@ -1,0 +1,5 @@
+O R$ e o espaço são uma condição, e não parte do resultado.
+~
+Ponha R\$ e o espaço dentro de (?<= )
+~
+A linha certa é: padrao = r"(?<=R\$ )\d+"

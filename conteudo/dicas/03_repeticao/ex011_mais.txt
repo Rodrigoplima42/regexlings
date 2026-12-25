@@ -1,0 +1,3 @@
+O padrão acha um algarismo de cada vez.
+~
+Ponha um + depois do \d

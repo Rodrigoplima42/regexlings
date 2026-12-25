@@ -1,0 +1,22 @@
+Um lugar, várias opções
+
+Os colchetes formam uma classe: uma lista de símbolos aceitos naquele lugar.
+A ordem não importa, e repetir não muda nada: [oa], [ao] e [aoa] são iguais.
+
+    padrão  [bcp]ola
+    texto   bola, cola, pola e gola
+    acha    bola, cola, pola
+
+Por maior que seja a lista, a classe gasta um símbolo do texto, e um só.
+Dois lugares pedem duas classes:
+
+    padrão  [ps][aeiou]
+    texto   pato e sino
+    acha    pa, si
+
+Onde se erra: escrever uma palavra nos colchetes, achando que ela será
+procurada inteira.
+
+    padrão  [gato]
+    texto   gol
+    acha    g, o

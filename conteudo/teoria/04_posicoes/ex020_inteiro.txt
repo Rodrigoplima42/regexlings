@@ -1,0 +1,20 @@
+Conferir o que foi digitado
+
+Procurar e validar são perguntas diferentes: "há um destes no texto?" e "o
+texto é um destes?". O Python tem uma função só para a segunda, que dispensa
+as duas pontas:
+
+    bool(re.fullmatch(r"\d{4}", "2026"))        # True
+    bool(re.fullmatch(r"\d{4}", "ano 2026"))    # False
+
+Ela também não tem a tolerância do $ com o fim de linha.
+
+Uma regex confere a forma, e não a verdade. Esta data não existe:
+
+    padrão  ^\d{2}/\d{2}/\d{4}$
+    texto   99/99/9999
+    acha    99/99/9999
+
+Onde se erra: ser rigoroso demais. Endereços de e-mail aceitam muito mais do
+que se imagina, e um padrão complicado acaba recusando gente de verdade.
+Confira que há um @ com algo dos dois lados e mande uma mensagem de teste.

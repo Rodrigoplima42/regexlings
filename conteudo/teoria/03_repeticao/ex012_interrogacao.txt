@@ -1,0 +1,20 @@
+Pode faltar
+
+O ? quer dizer "zero ou uma vez". O caso clássico é a palavra que se escreve
+de dois jeitos:
+
+    padrão  colou?r
+    texto   color e colour
+    acha    color, colour
+
+Ele também serve para um sinal que só às vezes aparece:
+
+    padrão  -?\d+
+    texto   5 e -12
+    acha    5, -12
+
+Se o símbolo opcional estiver lá, ele entra no resultado. A regex tenta
+primeiro com ele, e só depois sem.
+
+Onde se erra: tornar tudo opcional. Um padrão como a?b?c? aceita o vazio, e
+o vazio está em todo lugar. Algo precisa ser obrigatório.

@@ -1,0 +1,3 @@
+O problema é o ponto. Como dizer que ele é só um ponto?
+~
+Ponha uma barra invertida logo antes do ponto: \.

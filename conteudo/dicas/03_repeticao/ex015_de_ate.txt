@@ -1,0 +1,5 @@
+Com {3}, o padrão pega três k e já começa outro pedaço.
+~
+Falta dizer que três é o mínimo.
+~
+A linha certa é: padrao = r"k{3,}"

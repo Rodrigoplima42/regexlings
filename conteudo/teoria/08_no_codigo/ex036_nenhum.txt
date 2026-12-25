@@ -1,0 +1,19 @@
+Achar ou não achar
+
+A re.search devolve um objeto, que conta como verdadeiro em um if, ou None,
+que conta como falso. Com := , dá para guardar e conferir de uma vez:
+
+    if achado := re.search(r"\d+", "sala 12"):
+        print(achado[0], "na posição", achado.start())
+    # 12 na posição 5
+
+São três funções com a mesma resposta e perguntas diferentes. A re.search
+procura em qualquer lugar, a re.match só no começo, e a re.fullmatch exige o
+texto todo:
+
+    re.search(r"b", "abc").span()    # (1, 2)
+    re.match(r"b", "abc")            # None
+
+Onde se erra: usar o resultado sem conferir. A mensagem 'NoneType' object
+has no attribute 'group' é talvez o erro mais comum de quem usa regex em
+Python, e quer sempre dizer a mesma coisa: o padrão não achou.

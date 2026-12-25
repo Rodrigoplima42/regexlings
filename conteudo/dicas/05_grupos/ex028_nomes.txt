@@ -1,0 +1,5 @@
+Cada parêntese que abre ganha ?P<nome> logo depois dele.
+~
+O primeiro grupo fica assim: (?P<dia>\d{2})
+~
+Faça o mesmo com os outros dois, com mes, sem acento, e ano.

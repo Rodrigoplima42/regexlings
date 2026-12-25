@@ -1,0 +1,22 @@
+Regex para gente
+
+Regex tem fama de ilegível, e boa parte da culpa é de quem escreve tudo em
+uma linha. Com VERBOSE, cada pedaço ganha uma linha e uma explicação. Os
+espaços deixam de contar, menos dentro dos colchetes ou depois de uma barra:
+
+    bool(re.search(r"a b", "ab", re.VERBOSE))      # True
+    bool(re.search(r"a\ b", "a b", re.VERBOSE))    # True
+
+Para juntar opções fora do padrão, use | , como em re.VERBOSE |
+re.MULTILINE.
+
+O re.compile devolve um objeto com as funções de busca do módulo. É um bom
+jeito de dar nome a um padrão que se usa em vários lugares:
+
+    numero = re.compile(r"\d+")
+    numero.findall("1 e 22")    # ['1', '22']
+
+Onde se erra: ligar a opção em um padrão que já existia. Os espaços dele
+somem sem aviso, e ele para de achar:
+
+    bool(re.search(r"bom dia", "bom dia", re.VERBOSE))    # False

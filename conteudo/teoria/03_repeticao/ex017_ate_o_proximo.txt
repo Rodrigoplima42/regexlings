@@ -1,0 +1,21 @@
+Dizer o que não pode
+
+A repetição preguiçosa evita passar do ponto, mas passa se for o único jeito
+de o padrão caber. Aqui, ela atravessa o primeiro > para chegar ao x:
+
+    padrão  <.*?>x
+    texto   <a><b>x
+    acha    <a><b>x
+
+Uma classe invertida nunca atravessa, porque o > não está entre o que ela
+aceita:
+
+    padrão  <[^>]*>x
+    texto   <a><b>x
+    acha    <b>x
+
+Ela também costuma ser mais rápida, já que não há o que tentar de novo.
+
+Onde se erra: ir longe demais com isso. HTML tem uma etiqueta dentro da
+outra, sem limite, e uma regex não sabe contar níveis. Para ler uma página
+de verdade, use um módulo próprio, como o html.parser.

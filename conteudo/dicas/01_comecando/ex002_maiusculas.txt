@@ -1,0 +1,5 @@
+Olhe letra por letra: o que há no nome da cidade que não há no padrão?
+~
+São três diferenças: duas maiúsculas e um acento.
+~
+A linha certa é: padrao = r"São Luís"

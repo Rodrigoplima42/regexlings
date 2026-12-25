@@ -1,0 +1,6 @@
+Como o espaço é opcional, "frase" pode ser uma palavra, ou duas, ou cinco.
+~
+Escreva a primeira palavra fora dos parênteses. Dentro deles, um espaço, sem o
+?, e outra palavra.
+~
+A linha certa é: padrao = r"^\w+( \w+)*$"

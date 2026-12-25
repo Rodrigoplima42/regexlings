@@ -1,0 +1,3 @@
+Compare o que o teste devia achar com o que está no padrão.
+~
+Troque sol por lua, sem mexer no r nem nas aspas.

@@ -1,0 +1,19 @@
+Duas leituras do mesmo texto
+
+Um padrão é lido duas vezes. Primeiro o Python lê o que está entre aspas e
+monta o texto. Depois a regex lê o texto pronto. A barra invertida é
+especial nas duas, e o r desliga a primeira:
+
+    len("\n")     # 1
+    len(r"\n")    # 2
+
+Sem o r, seria preciso dobrar cada barra, para que uma sobrasse:
+
+    r"\d" == "\\d"    # True
+
+É o que se faz em Java, que não tem nada parecido com o r. O JavaScript
+escreve o padrão entre barras, como em /\d+/, e não precisa dele.
+
+Onde se erra: confiar que sem o r funciona. Com "\d" funciona, porque o
+Python não conhece esse código e só avisa. Com "\b" ele conhece, troca pelo
+caractere de apagar e não diz nada.

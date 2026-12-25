@@ -1,0 +1,23 @@
+Lugares, e não símbolos
+
+O ^ não gasta nenhum símbolo do texto. Ele só confere se o lugar é o certo:
+
+    padrão  ^.
+    texto   sol
+    acha    s
+
+Não o confunda com o ^ dos colchetes, que inverte a classe. É o mesmo sinal
+com dois papéis:
+
+    padrão  ^[^0-9]
+    texto   a1
+    acha    a
+
+O Python tem ainda a re.match, que só tenta no começo do texto, como se o
+padrão tivesse um ^ . A re.search tenta em todos os lugares:
+
+    re.match(r"\d", "a1")        # None
+    re.search(r"\d", "a1")[0]    # '1'
+
+Onde se erra: usar re.match esperando que ela procure no texto todo. O nome
+engana, e muita gente perde tempo com isso.
