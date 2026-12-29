@@ -43,13 +43,19 @@ def main():
         # Alguns erros não dizem qual é o padrão, mas o teste.py sabe qual era o da vez.
         padrao = erro.pattern or getattr(sys.modules.get("teste"), "padrao_atual", None)
         padrao = padrao if isinstance(padrao, str) else ""
-        return anotar(tipo="padrao", mensagem=erro.msg, linha=linha, padrao=padrao, posicao=erro.pos)
+        # A re.sub também lê o texto novo, e um erro nele vem com o mesmo tipo.
+        tipo = "novo" if passou_por(erro, "parse_template") else "padrao"
+        return anotar(tipo=tipo, mensagem=erro.msg, linha=linha, padrao=padrao, posicao=erro.pos)
     except BaseException as erro:
         mensagem = "".join(traceback.TracebackException.from_exception(erro).format_exception_only())
         return anotar(tipo="queda", mensagem=mensagem.strip(), linha=linha_no(arquivo, erro), coluna=0)
 
     falhas = getattr(sys.modules.get("teste"), "falhas", [])
     return anotar(tipo="falhas", falha=falhas[0]) if falhas else 0
+
+
+def passou_por(erro, funcao):
+    return any(quadro.name == funcao for quadro in traceback.extract_tb(erro.__traceback__))
 
 
 def linha_no(arquivo, erro):

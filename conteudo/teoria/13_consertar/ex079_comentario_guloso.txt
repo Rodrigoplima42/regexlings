@@ -1,0 +1,20 @@
+Comentar sem estragar
+
+Com re.VERBOSE, o padrão vira um pequeno programa, com uma parte por linha.
+O preço é que o espaço e o # passam a ser do comentário. Dentro dos
+colchetes, eles continuam sendo símbolos:
+
+    v = re.VERBOSE
+    bool(re.search(r"a [ ] b # com espaço", "a b", v))    # True
+    bool(re.search(r"a b # sem espaço", "a b", v))        # False
+
+A opção pode ir no próprio padrão, com (?x) no começo. E ela se junta às
+outras com | , como em re.VERBOSE | re.IGNORECASE.
+
+Um bom comentário diz o porquê, e não repete o símbolo. "O 9 só existe nos
+celulares" ajuda mais do que "um 9 opcional".
+
+Onde se erra: ligar a opção e não rodar os testes. Quase nunca aparece um
+erro: o padrão continua válido e só passa a achar outra coisa. Um caso
+extremo é uma linha que começa com # : ela some inteira, e o que sobra pode
+até ser um padrão vazio, que acha tudo.

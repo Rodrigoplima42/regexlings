@@ -1,0 +1,6 @@
+Primeiro, os algarismos do começo: zero ou mais, ou um ou mais?
+~
+O ponto e os algarismos depois dele aparecem juntos ou não aparecem. É um grupo
+só, e opcional.
+~
+A linha certa é: padrao = r"\d+(?:\.\d+)?"

@@ -1,0 +1,8 @@
+Veja nas marcas o que ficou de fora: no primeiro, o começo; no segundo, o
+começo e o fim.
+~
+Antes do @ , troque \w por colchetes que aceitem também o ponto, o + e o traço.
+~
+Depois do @ , o nome aceita traço, e o ponto com outro nome se repete.
+~
+A linha certa é: padrao = r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"

@@ -1,0 +1,24 @@
+Um grupo que não volta atrás
+
+A possessiva vale para uma repetição. O grupo atômico, (?>...), faz o mesmo
+com um pedaço inteiro: depois que ele termina, a regex esquece as outras
+maneiras de ler o que há dentro.
+
+    padrão  (?:a|ab)c
+    texto   abc
+    acha    abc
+    padrão  (?>a|ab)c
+    texto   abc
+    acha    nada
+
+No segundo, o grupo ficou com o a, que é a primeira alternativa. O c não
+coube, e ele não aceita trocar para ab. Escrever x++ é o mesmo que escrever
+(?>x+).
+
+Textos entre aspas são um lugar comum para travar: a aspa que falta é um
+erro de digitação frequente, e programas leem arquivos de todo tipo de
+gente.
+
+Onde se erra: testar só com aspas fechadas. Todo padrão com repetição merece
+um teste com um texto comprido que quase serve: cem letras e, no fim, o
+símbolo errado. Se demorar, há mais de uma maneira de ler.

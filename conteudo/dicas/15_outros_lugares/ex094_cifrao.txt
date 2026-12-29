@@ -1,0 +1,5 @@
+Para o Python, $2 é só um cifrão e um 2.
+~
+Troque o cifrão pela barra invertida nos dois grupos.
+~
+A linha certa é: novo = r"\2 \1 a R$"

@@ -1,0 +1,23 @@
+Um passo para cada começo
+
+Uma repetição só já pesa, se a busca puder começar em todos os lugares. De
+cada um dos 60 mil espaços, a regex vai até o último. Somando os passos:
+
+    sum(range(60001))    # 1800030000
+
+Quase dois bilhões. Com o dobro de espaços, seriam quatro vezes mais. A
+condição faz a busca desistir na hora em quase todos os começos, porque
+antes deles há outro espaço.
+
+No caso do Stack Overflow, foram 20 mil espaços em uma linha de uma
+pergunta, que aparecia na página inicial. O site ficou fora do ar por 34
+minutos. Eles trocaram a regex por uma função comum, e no Python também há
+uma:
+
+    "bom dia   ".rstrip()    # 'bom dia'
+
+Ela começa pelo fim, e só olha os espaços que vai tirar.
+
+Onde se erra: achar que o + possessivo resolve. Ele impede a regex de
+devolver o que pegou, mas não de recomeçar no espaço seguinte, e aqui o
+custo está nos recomeços.

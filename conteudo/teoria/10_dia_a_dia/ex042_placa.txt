@@ -1,0 +1,27 @@
+O que é igual fica de fora
+
+Quando dois formatos começam igual, escreva o começo uma vez só e deixe nas
+alternativas o que muda. O padrão fica menor, e uma mudança no começo se faz
+em um lugar só.
+
+    padrão  \bsala (?:\d+|[A-Z])\b
+    texto   sala 12, sala B e sala azul
+    acha    sala 12, sala B
+
+Também dá para escrever os dois formatos inteiros, com | no meio. É mais
+longo, e às vezes mais claro. As placas novas do Brasil surgiram em 2018, e
+as antigas continuam valendo, então por muitos anos será preciso aceitar as
+duas.
+
+Onde se erra: juntar os formatos em um só com símbolos opcionais. Este
+padrão queria aceitar 12-A e 12B, e aceita também a mistura:
+
+    padrão  ^\d\d-?[AB]$
+    texto   12-B
+    acha    12-B
+
+Se só o A leva traço, são duas alternativas:
+
+    padrão  ^\d\d(?:-A|B)$
+    texto   12-B
+    acha    nada

@@ -1,0 +1,7 @@
+O .+ foi até o último ] da linha.
+~
+O texto do link é tudo o que não é ] , e o endereço, tudo o que não é ) .
+~
+O primeiro grupo fica ([^\]]+) e o segundo, ([^)]+)
+~
+A linha certa é: padrao = r"\[([^\]]+)\]\(([^)]+)\)"

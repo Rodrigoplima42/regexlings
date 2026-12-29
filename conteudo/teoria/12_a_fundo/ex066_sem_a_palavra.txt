@@ -1,0 +1,24 @@
+O que não está lá
+
+"Que não contenha tal palavra" é um pedido comum e estranho para a regex,
+que descreve o que há, e não o que falta. A saída é conferir a linha inteira
+antes de aceitá-la: do começo, olha-se até o fim, e só então a leitura de
+verdade começa.
+
+    padrão  (?m)^(?!.*\d).+$
+    texto   sala 1\npátio\nbloco 2
+    acha    pátio
+
+Quase todo lugar tem uma forma mais simples. No terminal, é grep -v palavra.
+No Python:
+
+    linhas = ["entrou ana", "erro de rede"]
+    [l for l in linhas if "erro" not in l]    # ['entrou ana']
+
+Onde se erra: tentar com colchetes. [^erro] não é "sem a palavra erro", e
+sim um símbolo que não é e, r nem o. Outro engano é esquecer o .* , e aí só
+o começo da linha é conferido:
+
+    padrão  ^(?!sal).+$
+    texto   pão com sal
+    acha    pão com sal

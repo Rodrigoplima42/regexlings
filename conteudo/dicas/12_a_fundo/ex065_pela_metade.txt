@@ -1,0 +1,7 @@
+Antes do 5 de "R$ 250" há um 2, e não um "R$ ". Então ele serviu.
+~
+O número precisa começar no começo dele, e não no meio.
+~
+Um \b antes do \d+ resolve.
+~
+A linha certa é: padrao = r"(?<!R\$ )\b\d+"

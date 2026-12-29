@@ -1,0 +1,23 @@
+Um ponto com freio
+
+A regex sempre prefere o começo mais à esquerda. A repetição preguiçosa muda
+onde o trecho acaba, mas nunca onde ele começa. Para o começo ser o mais
+perto do fim, é preciso proibir que haja outro no meio.
+
+Se o começo é um símbolo só, uma classe invertida resolve. As duas formas
+abaixo acham o mesmo:
+
+    padrão  <[^<]*>
+    texto   <a <b>
+    acha    <b>
+    padrão  <(?:(?!<).)*>
+    texto   <a <b>
+    acha    <b>
+
+Para uma palavra, só a segunda serve, porque [^ini] recusaria as letras, e
+não a palavra. O nome dela em inglês é tempered dot, algo como "ponto
+moderado".
+
+Onde se erra: esquecer que o ponto não aceita o fim de linha. Se o trecho
+ocupa várias linhas, ligue o (?s). Outra troca comum é pôr a condição depois
+do ponto: ela precisa ser conferida antes de cada símbolo ser gasto.

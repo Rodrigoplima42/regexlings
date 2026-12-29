@@ -1,0 +1,20 @@
+Cada grupo, uma gaveta
+
+O número de grupos é o de parênteses no padrão, e não o de voltas da
+repetição. Cada um tem lugar para um texto só, e a volta seguinte apaga a
+anterior:
+
+    re.search(r"(?:(\w)-?)+", "a-b-c").groups()    # ('c',)
+
+Por isso, uma lista de tamanho desconhecido pede dois passos: achar a lista
+e depois separar os itens. O segundo passo pode ser um split:
+
+    achado = re.search(r"cores: (.+)", "cores: azul, verde")
+    achado[1].split(", ")    # ['azul', 'verde']
+
+Outras ferramentas guardam todas as voltas, como o C#, em que cada grupo tem
+uma lista chamada Captures. O módulo re do Python, não.
+
+Onde se erra: escrever um grupo opcional para cada item, como em (\d+)(?:,
+(\d+))?(?:, (\d+))? . Funciona até alguém mandar um item a mais, e o quarto
+se perde sem aviso.

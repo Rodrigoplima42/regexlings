@@ -5,6 +5,7 @@ import re
 from executor import Situacao
 
 APAGAR = "\b"  # o que "\b" vira quando falta o r antes das aspas
+GRUPOS_SEM_O_R = re.compile(r"[\x01-\x07]")  # e o que viram "\1", "\2"...
 
 
 def explicar(resultado):
@@ -14,6 +15,8 @@ def explicar(resultado):
             return NAO_TERMINA.strip()
         case Situacao.PADRAO_INVALIDO:
             return _procurar(PADROES, resultado.erro.mensagem)
+        case Situacao.NOVO_INVALIDO:
+            return _procurar(NOVOS, resultado.erro.mensagem)
         case Situacao.NAO_ENTENDEU | Situacao.CAIU:
             return _procurar(PYTHON, resultado.erro.mensagem)
         case Situacao.FALHOU if resultado.falha:
@@ -30,8 +33,14 @@ def _comparar(falha):
     """Diz de que jeito o que o padrão achou é diferente do que devia."""
     if falha["tipo"] == "igual":
         return None
+    if falha["tipo"] == "terminal":
+        return _comparar_linhas(falha).strip()
     if APAGAR in falha["padrao"]:
         return SEM_O_R.strip()
+    if GRUPOS_SEM_O_R.search(falha["padrao"] + falha.get("novo", "")):
+        return GRUPO_SEM_O_R.strip()
+    if falha["tipo"] == "troca":
+        return _comparar_troca(falha).strip()
     obtidos, esperados = falha["obtido"], falha["esperado"]
     if not obtidos:
         return NAO_ACHOU_NADA.strip()
@@ -40,6 +49,24 @@ def _comparar(falha):
     if falha["tipo"] == "grupos":
         return _comparar_grupos(obtidos, esperados).strip()
     return _comparar_achados(obtidos, esperados).strip()
+
+
+def _comparar_troca(falha):
+    if not falha["achou"]:
+        return NAO_ACHOU_NADA
+    return CIFRAO if re.search(r"\$[\d<{&]", falha["novo"]) else TROCA
+
+
+def _comparar_linhas(falha):
+    """O que um grep ou um sed mostrou, comparado com o que devia."""
+    if falha["reclamacao"]:
+        return _procurar(TERMINAL, falha["reclamacao"])
+    obtidas, esperadas = falha["obtido"], falha["esperado"]
+    if not obtidas:
+        return NENHUMA_LINHA
+    if any(linha not in esperadas for linha in obtidas) and any(linha not in obtidas for linha in esperadas):
+        return LINHAS_DIFERENTES
+    return LINHAS_DEMAIS if len(obtidas) > len(esperadas) else LINHAS_DE_MENOS
 
 
 def _comparar_grupos(obtidos, esperados):
@@ -67,8 +94,10 @@ def _comparar_achados(obtidos, esperados):
 
 NAO_TERMINA = """
 A busca não terminou, e precisei encerrá-la. Costuma ser uma repetição
-dentro de outra, como em (a+)+: quando o texto não serve, o Python tenta
-todas as maneiras de dividi-lo entre as duas, e elas dobram a cada letra.
+dentro de outra, como em (a+)+, ou partes seguidas que aceitam os mesmos
+símbolos, como em .*.* : quando o texto não serve, o Python tenta todas as
+maneiras de dividi-lo entre elas. Em um texto enorme, até uma repetição só
+pesa, se a busca a recomeça em cada símbolo.
 """
 
 # Quando a verificação não bate
@@ -77,6 +106,11 @@ SEM_O_R = """
 Sem o r antes das aspas, o Python troca \\b por um caractere invisível, o de
 apagar, antes de a regex ver o padrão. Por isso ele aparece como \\x08 aí em
 cima.
+"""
+
+GRUPO_SEM_O_R = """
+Sem o r antes das aspas, o Python troca \\1 por um caractere invisível, o de
+número 1, antes de a regex ver. Por isso ele aparece como \\x01 aí em cima.
 """
 
 NAO_ACHOU_NADA = """
@@ -144,6 +178,123 @@ O padrão achou o trecho, mas os nomes ou o que eles guardam não são os
 pedidos. Um pedaço com nome se escreve (?P<nome>...), e o nome precisa ser
 igual ao do teste.
 """
+
+CIFRAO = """
+O $1 é de outras linguagens. No Python, o que o primeiro par de parênteses
+guardou se escreve \\1 no texto novo, e o $ é só um cifrão.
+"""
+
+TROCA = """
+O padrão achou algo, mas o texto não ficou como devia. As marcas mostram o
+que foi trocado. Se elas estão no lugar certo, o problema é o texto novo; se
+não, é o padrão.
+"""
+
+NENHUMA_LINHA = """
+O comando não mostrou nada: nenhuma linha serviu. O grep e o sed não
+reclamam quando o padrão está escrito de um jeito que eles não conhecem.
+"""
+
+LINHAS_DIFERENTES = """
+O comando rodou, mas as linhas que saíram não são as pedidas. Compare uma de
+cada lista: o que muda entre elas mostra o que falta.
+"""
+
+LINHAS_DEMAIS = """
+O comando mostrou linhas a mais. Veja o que elas têm em comum e o que, no
+padrão, deixou passar.
+"""
+
+LINHAS_DE_MENOS = """
+O comando deixou de mostrar uma parte das linhas. Compare uma que saiu com
+uma que ficou de fora.
+"""
+
+# Reclamações do grep e do sed. As aspas em volta do s mudam de uma versão para outra.
+TERMINAL = [
+    (
+        r"stray \\ before",
+        """
+O grep não conhece esse código com barra e o leu como a letra sozinha. Na
+forma dele, um algarismo é [0-9].
+""",
+    ),
+    (
+        r"unterminated .s. command",
+        """
+O comando s do sed tem três separadores, como em s/isto/aquilo/, e falta o
+último.
+""",
+    ),
+    (
+        r"unknown option to .s.",
+        """
+O sed achou que o comando s já tinha acabado e não entendeu o que veio
+depois. Isso acontece quando o separador, que costuma ser a / , aparece
+também dentro do padrão ou do texto novo.
+""",
+    ),
+    (
+        r"invalid reference",
+        """
+O texto novo pede um grupo que o padrão não tem. No sed sem a opção -E, os
+parênteses comuns são só parênteses, e não guardam nada.
+""",
+    ),
+    (
+        r"Unmatched",
+        """
+Um parêntese, colchete ou chave foi aberto e nunca foi fechado, ou o
+contrário. Para ser só um símbolo, ele precisa de uma barra antes.
+""",
+    ),
+    (
+        r"No such file or directory",
+        """
+O comando procurou um arquivo que não existe. Confira o nome dele e se o
+padrão está todo entre aspas: um espaço fora delas começa outra parte do
+comando.
+""",
+    ),
+    (
+        r"(unrecognized|invalid|unknown) option",
+        """
+O comando não conhece essa opção. As que aparecem aqui são -E, -o, -i e -v,
+e elas vêm antes do padrão.
+""",
+    ),
+    (
+        r"",
+        """
+O programa não entendeu o comando. O que ele disse está logo acima.
+""",
+    ),
+]
+
+# Mensagens do módulo re sobre o texto novo de uma troca
+NOVOS = [
+    (
+        r"invalid group reference",
+        """
+No texto novo, uma barra com um número é o que um par de parênteses do padrão
+guardou, e o padrão não tem tantos.
+""",
+    ),
+    (
+        r"bad escape",
+        """
+O texto novo não é um padrão: códigos como \\d e \\s não valem nele. Escreva
+o que deve aparecer, ou o número de um grupo, como em \\1.
+""",
+    ),
+    (
+        r"",
+        """
+O texto novo pede um grupo de um jeito que o Python não entende. As duas
+formas são \\1, pelo número, e \\g<nome>, pelo nome.
+""",
+    ),
+]
 
 # Mensagens do módulo re
 PADROES = [
@@ -359,6 +510,46 @@ certo.
         """
 O padrão nem chegou a ser testado: o problema está no jeito de chamar o
 teste, mais abaixo no arquivo. Se você mudou essa linha sem querer, desfaça.
+""",
+    ),
+    (
+        r"expected str instance",
+        """
+A função da troca precisa devolver um texto, e devolveu outra coisa. Um
+número vira texto com str(...).
+""",
+    ),
+    (
+        r"can't multiply sequence|unsupported operand|can only concatenate",
+        """
+O que a regex acha é sempre texto, mesmo que só tenha algarismos. Para fazer
+contas, passe para número com int(...).
+""",
+    ),
+    (
+        r"^KeyError",
+        """
+O código procurou em um dicionário algo que não está nele. Se é uma função de
+troca, o padrão achou um texto que o dicionário não tem.
+""",
+    ),
+    (
+        r"TimeoutExpired",
+        """
+O comando não terminou, e precisei encerrá-lo.
+""",
+    ),
+    (
+        r"No closing quotation",
+        """
+No comando, uma aspa foi aberta e nunca foi fechada.
+""",
+    ),
+    (
+        r"o teste\.terminal só roda",
+        """
+Aqui, o comando precisa começar com grep ou com sed, e nenhum outro programa é
+chamado.
 """,
     ),
     (

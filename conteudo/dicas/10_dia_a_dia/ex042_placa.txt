@@ -1,0 +1,6 @@
+As três letras do começo valem para os dois formatos.
+~
+Depois delas, ou vem -\d{4} , ou vem \d[A-Z]\d{2} . Os parênteses dizem até
+onde vai o ou.
+~
+A linha certa é: padrao = r"\b[A-Z]{3}(?:-\d{4}|\d[A-Z]\d{2})\b"

@@ -1,0 +1,25 @@
+Números para quem não conta
+
+Para descrever uma faixa de números, separe-a em grupos em que cada posição
+varie sozinha. De 0 a 255, por exemplo, são quatro:
+
+- 250 a 255: 25[0-5]
+- 200 a 249: 2[0-4]\d
+- 100 a 199: 1\d\d
+- 0 a 99: \d?\d
+
+Com o Python, dá para conferir todos os casos em vez de confiar:
+
+    byte = r"25[0-5]|2[0-4]\d|1\d\d|\d?\d"
+    aceitos = [n for n in range(1000) if re.fullmatch(byte, str(n))]
+    aceitos == list(range(256))    # True
+
+Se a faixa for complicada, como "de 37 a 1482", é melhor achar \d+ e
+comparar no Python.
+
+Onde se erra: esquecer os parênteses em volta das alternativas. Sem eles, os
+dois-pontos e os minutos fazem parte só do último caso.
+
+    padrão  [01]\d|2[0-3]:00
+    texto   19:30
+    acha    19

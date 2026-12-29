@@ -1,0 +1,27 @@
+Primeiro achar, depois arrumar
+
+O mesmo dado escrito de dois jeitos atrapalha na hora de comparar. O costume
+é aceitar todos ao ler e guardar de um jeito só. Para isso, basta apagar o
+que não é algarismo:
+
+    re.sub(r"\D", "", "01001-000")    # '01001000'
+
+As pontas são metade do padrão. Sem elas, ele acha um pedaço de algo maior:
+
+    padrão  \d{4}
+    texto   conta 123456
+    acha    1234
+    padrão  \b\d{4}\b
+    texto   conta 123456
+    acha    nada
+
+O \b também recusa uma letra grudada, porque letras e algarismos são todos
+\w.
+
+Onde se erra: guardar um CEP como número. Ele é um texto que só tem
+algarismos, e os zeros do começo somem:
+
+    int("01001000")    # 1001000
+
+O mesmo vale para CPF, telefone e código de barras. Se não faz sentido somar
+dois deles, não são números.

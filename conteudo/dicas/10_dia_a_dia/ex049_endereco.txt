@@ -1,0 +1,8 @@
+O site foi longe demais, porque \S também aceita a barra.
+~
+O site é feito de símbolos que não são nem barra nem espaço.
+~
+O caminho começa com uma barra, pode ser só ela e pode faltar inteiro. Ponha um
+? depois dos parênteses dele.
+~
+A linha certa é: padrao = r"https?://([^/\s]+)(/\S*)?"

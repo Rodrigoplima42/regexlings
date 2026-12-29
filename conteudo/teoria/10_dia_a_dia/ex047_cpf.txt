@@ -1,0 +1,26 @@
+Guardar o nada
+
+Um grupo pode guardar um texto vazio, e isso é diferente de não participar.
+A posição do ? muda tudo:
+
+- (-?) sempre participa: guarda um traço ou um texto vazio.
+- (-)? pode ficar de fora: aí ele não guardou nada.
+
+No Python, cobrar com \1 um grupo que ficou de fora sempre falha:
+
+    padrão  ^a(-?)b\1c$
+    texto   abc
+    acha    abc
+    padrão  ^a(-)?b\1c$
+    texto   abc
+    acha    nada
+
+O JavaScript trata os dois casos do mesmo jeito, e o segundo padrão
+aceitaria "abc" lá.
+
+O CPF tem ainda uma conferência que nenhum padrão faz: os dois últimos
+algarismos saem de uma conta com os outros nove. É por ela que um site
+percebe um número digitado errado.
+
+Onde se erra: contar os grupos depois de acrescentar um. Se havia outros
+parênteses antes, este já não é o 1. Com muitos, use nomes e (?P=nome).

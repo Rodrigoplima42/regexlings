@@ -1,0 +1,8 @@
+O primeiro é a palavra sala, um espaço e dois algarismos.
+~
+No segundo, "ha" aparece uma vez, e "-ha", duas vezes ou mais. O fim é um ! .
+~
+O terceiro começa com maiúscula. O número tem até três algarismos e não começa
+com 0.
+~
+Servem, por exemplo: "sala 12", "ha-ha-ha!" e "Ana, 27"

@@ -1,0 +1,21 @@
+O texto novo também tem dialeto
+
+O texto novo é uma língua à parte, com dois grandes grupos. O sed, o Python
+e o Vim usam \1. O JavaScript, o PHP, o Java, o C# e editores como o VS Code
+usam $1. O trecho inteiro também muda de nome:
+
+    "sala 12".replace(/\d+/, "<$&>")    // sala <12>
+
+Em JavaScript, há outra surpresa: o replace troca só o primeiro, como o sed.
+É preciso o g depois da última barra:
+
+    "aaa".replace(/a/, "b")     // baa
+    "aaa".replace(/a/g, "b")    // bbb
+
+No Python é o contrário: a re.sub troca todos, e o count limita.
+
+Onde se erra: achar que o programa vai reclamar. No Python, "$1" é um texto
+como outro qualquer. Ele sai escrito no resultado, e a troca parece ter dado
+certo até alguém ler:
+
+    re.sub(r"(\w)", "$1", "a")    # '$1'

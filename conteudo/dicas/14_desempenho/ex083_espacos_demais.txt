@@ -1,0 +1,5 @@
+A condição é sobre o que vem antes: não pode ser um espaço.
+~
+Ela se escreve com (?<!...) e vai no começo do padrão.
+~
+A linha certa é: padrao = r"(?<!\s)\s+$"

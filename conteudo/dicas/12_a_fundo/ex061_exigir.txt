@@ -1,0 +1,5 @@
+São duas exigências, e cada uma é um (?=...) logo depois do ^ .
+~
+"Há um algarismo em algum lugar" se escreve (?=.*\d)
+~
+A linha certa é: padrao = r"^(?=.*[a-z])(?=.*\d)\w{6,12}$"

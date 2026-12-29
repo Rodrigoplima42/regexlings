@@ -1,0 +1,5 @@
+Do jeito que está, o texto novo são só duas palavras comuns.
+~
+Cada grupo se escreve com \g e o nome entre < e >
+~
+A linha certa é: novo = r"\g<nome> \g<sobrenome>"

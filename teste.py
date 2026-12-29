@@ -1,10 +1,19 @@
 """As verificações usadas pelos exercícios. Cada uma mostra o texto e marca embaixo o que o padrão achou."""
 
 import ast
+import os
 import re
+import shlex
+import subprocess
 import sys
+import tempfile
+from itertools import accumulate
+from pathlib import Path
 
 MAX_PEDACOS = 8
+LINHA_COMPRIDA = 200  # uma linha maior que isso aparece cortada
+COMECO_DA_LINHA = 60
+PROGRAMAS = ("grep", "sed")
 
 # Para o regexlings explicar o que houve: de cada verificação que não bateu, o que saiu e o que devia.
 falhas = []
@@ -47,6 +56,53 @@ def nomes(padrao, texto, **esperado):
     _conferir_grupos(padrao, texto, achados, obtidos, [esperado], "nomes", _dicionario)
 
 
+def troca(padrao, novo, texto, esperado):
+    """Confere como o texto fica quando tudo o que o padrão acha é trocado pelo novo, como na re.sub."""
+    achados = _procurar(padrao, texto)
+    obtido = re.sub(padrao, novo, texto)
+    certo = obtido == esperado
+    _mostrar(certo, texto, achados)
+    if certo:
+        print("    virou:", _aspas(obtido), flush=True)
+        return
+    print("    devia virar:", _aspas(esperado))
+    print("    virou:      ", _aspas(obtido), flush=True)
+    novo = novo if isinstance(novo, str) else ""
+    falhas.append({"tipo": "troca", "padrao": _texto_do(padrao), "novo": novo, "achou": bool(achados)})
+
+
+def terminal(comando, arquivos, *esperadas):
+    """Roda um grep ou um sed de verdade, em uma pasta temporária com estes arquivos, e confere as linhas que saem."""
+    partes = shlex.split(comando)
+    if not partes or partes[0] not in PROGRAMAS:
+        raise ValueError("o teste.terminal só roda o grep e o sed")
+    with tempfile.TemporaryDirectory(prefix="regexlings-") as pasta:
+        for nome, texto in arquivos.items():
+            Path(pasta, nome).write_text(texto, encoding="utf-8")
+        # Em inglês, para o regexlings reconhecer as reclamações.
+        fim = subprocess.run(
+            partes,
+            cwd=pasta,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=2,
+            env={**os.environ, "LC_ALL": "C.UTF-8", "LANGUAGE": ""},
+        )
+    linhas, reclamacao = fim.stdout.splitlines(), fim.stderr.strip()
+    certo = linhas == list(esperadas)
+    print("✓" if certo else "✗", "$", comando)
+    if reclamacao:
+        print("    reclamou:", reclamacao)
+    if certo:
+        print("    mostrou:", _lista(linhas), flush=True)
+        return
+    print("    devia mostrar:", _lista(esperadas))
+    print("    mostrou:      ", _lista(linhas), flush=True)
+    falhas.append({"tipo": "terminal", "reclamacao": reclamacao, "obtido": linhas, "esperado": esperadas})
+
+
 def igual(obtido, esperado):
     """Confere se o valor obtido é o esperado."""
     certo = obtido == esperado
@@ -63,7 +119,8 @@ def _procurar(padrao, texto):
         padrao_atual = padrao
         escrito = _texto_do(padrao)
         if "\n" not in escrito:
-            print("padrão:", _visivel(escrito), flush=True)
+            # Entre aspas se, sem elas, um espaço em uma das pontas passaria despercebido.
+            print("padrão:", _visivel(escrito) if escrito.strip() == escrito != "" else _aspas(escrito), flush=True)
     return list(re.finditer(padrao, texto))
 
 
@@ -79,9 +136,15 @@ def _conferir_grupos(padrao, texto, achados, obtidos, esperados, tipo, escrever)
 
 
 def _mostrar(certo, texto, achados):
+    trechos = [achado.span() for achado in achados]
+    if texto.endswith("\n") or any("\n" in (achado[0][:1], achado[0][-1:]) for achado in achados):
+        # Uma marca embaixo de um fim de linha não diz nada: mostra tudo em uma linha só, com o \n escrito.
+        lugares = [0, *accumulate(len(_visivel(simbolo)) for simbolo in texto)]
+        trechos = [(lugares[inicio], lugares[fim]) for inicio, fim in trechos]
+        texto = _visivel(texto)
+
     marcas = [" "] * (len(texto) + 1)
-    for achado in achados:
-        inicio, fim = achado.span()
+    for inicio, fim in trechos:
         if fim - inicio > 1:
             marcas[inicio:fim] = "└" + "─" * (fim - inicio - 2) + "┘"
         elif marcas[inicio] == " ":
@@ -90,9 +153,10 @@ def _mostrar(certo, texto, achados):
     sinal, inicio = "✓" if certo else "✗", 0
     for linha in texto.split("\n"):
         fim = inicio + len(linha)
-        print(sinal, linha)
+        print(sinal, _cortar(linha))
         # Um pedaço pode passar de uma linha para a outra.
-        embaixo = "".join(marcas[inicio : fim + 1]).rstrip()
+        ate = fim + 1 if len(linha) <= LINHA_COMPRIDA else inicio + COMECO_DA_LINHA
+        embaixo = "".join(marcas[inicio:ate]).rstrip()
         if embaixo:
             print(" ", embaixo)
         sinal, inicio = " ", fim + 1
@@ -108,11 +172,17 @@ def _visivel(texto):
     return "".join(c if c.isprintable() else repr(c)[1:-1] for c in texto)
 
 
+def _cortar(linha):
+    if len(linha) <= LINHA_COMPRIDA:
+        return linha
+    return f"{linha[:COMECO_DA_LINHA]}… (e mais {len(linha) - COMECO_DA_LINHA} símbolos)"
+
+
 def _aspas(texto):
     if texto is None:
         return "nada"
     aspa = "'" if '"' in texto else '"'
-    return aspa + _visivel(texto) + aspa
+    return aspa + _cortar(_visivel(texto)) + aspa
 
 
 def _tupla(valores):

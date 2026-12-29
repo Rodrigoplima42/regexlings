@@ -1,0 +1,5 @@
+Ele trocou só o primeiro de cada linha.
+~
+O g fica dentro das aspas, colado na última barra: /g
+~
+A linha certa é: comando = r"sed -E 's/;/,/g' tabela.csv"

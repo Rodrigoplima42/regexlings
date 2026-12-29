@@ -1,0 +1,21 @@
+Uma passada só
+
+Cada troca lê o que a anterior deixou, e não o texto original. Às vezes isso
+é bom. Quando as trocas se cruzam, é a fonte do erro. Um caso clássico é o
+das páginas da internet, em que < vira &lt; e & vira &amp; :
+
+    "<".replace("<", "&lt;").replace("&", "&amp;")    # '&amp;lt;'
+
+O & que a primeira pôs foi trocado pela segunda. Em uma passada só, cada
+símbolo é visto uma vez, e o que foi posto não é lido de novo:
+
+    novos = {"<": "&lt;", "&": "&amp;"}
+    re.sub(r"[<&]", lambda m: novos[m[0]], "a<b&c")    # 'a&lt;b&amp;c'
+
+Para trocar símbolos soltos, o Python tem também o translate:
+
+    "a-b".translate(str.maketrans("ab", "ba"))    # 'b-a'
+
+Onde se erra: pôr no padrão algo que não está no dicionário. A função
+procura e não encontra, e o programa cai com um KeyError. O novos.get(m[0],
+m[0]) devolve o próprio trecho nesse caso.

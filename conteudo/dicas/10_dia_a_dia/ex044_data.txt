@@ -1,0 +1,5 @@
+O mês tem dois casos: os que começam com 0 e os que começam com 1.
+~
+Os que começam com 0 vão de 01 a 09. Os que começam com 1, de 10 a 12.
+~
+No lugar do último \d\d , ponha (?:0[1-9]|1[0-2])

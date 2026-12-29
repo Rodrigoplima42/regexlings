@@ -1,0 +1,5 @@
+A condição vai logo depois do ^ , antes de a linha começar a ser lida.
+~
+Dentro dela, o .* deixa a palavra estar em qualquer lugar da linha.
+~
+A linha certa é: padrao = r"(?m)^(?!.*teste).+$"

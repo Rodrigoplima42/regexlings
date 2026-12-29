@@ -1,0 +1,24 @@
+Uma pergunta no meio do padrão
+
+A condição (?(1)sim|não) olha para trás no próprio padrão: o grupo 1
+participou? Se sim, vale a primeira parte; se não, a segunda, que pode
+faltar. Com um nome, é (?(nome)...).
+
+    padrão  ^(-)?\d+(?(1)!|\?)$
+    texto   -5!
+    acha    -5!
+    texto   5?
+    acha    5?
+    texto   5!
+    acha    nada
+
+Poucas linguagens têm isso. O Python e o PHP têm, e o JavaScript, o Java e o
+Go não. Quase sempre, duas alternativas dizem o mesmo de um jeito que todo
+mundo entende: \(\d+\)|\d+ .
+
+Onde se erra: pôr o ? dentro do grupo. Assim ele participa sempre, mesmo que
+guarde o vazio, e a resposta da pergunta é sempre sim:
+
+    padrão  ^(<?)a(?(1)>)$
+    texto   a
+    acha    nada

@@ -1,0 +1,25 @@
+O desenho que se repete
+
+"Um começo e depois zero ou mais vezes um separador com outro pedaço" já
+apareceu nas listas do exercício 25. Aqui é o mesmo desenho, com tamanhos
+fixos: o começo tem de um a três algarismos, e cada pedaço, exatamente três.
+
+    padrão  ^[a-z]{1,3}(?:-[a-z]{3})*$
+    texto   ab-cde-fgh
+    acha    ab-cde-fgh
+    texto   ab-cd
+    acha    nada
+
+Em inglês, os papéis se invertem: 1,250.00 tem vírgula nos milhares e ponto
+nos centavos. É assim também que o Python lê números, então é preciso trocar
+os sinais antes de fazer contas:
+
+    valor = "1.250,00"
+    float(valor.replace(".", "").replace(",", "."))    # 1250.0
+
+Onde se erra: usar um + no primeiro pedaço. Ele passa a aceitar milhares sem
+ponto misturados com milhares com ponto:
+
+    padrão  ^\d+(?:\.\d{3})*$
+    texto   1250.000
+    acha    1250.000

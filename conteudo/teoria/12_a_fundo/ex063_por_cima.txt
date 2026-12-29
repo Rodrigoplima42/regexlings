@@ -1,0 +1,21 @@
+Achados que se cruzam
+
+Depois de achar algo, a busca continua do fim do que achou. Se o padrão não
+gastou nada, ela anda um símbolo e tenta de novo. É esse passo que permite
+visitar todos os lugares, um por um:
+
+    re.findall(r"\w\w", "casa")          # ['ca', 'sa']
+    re.findall(r"(?=(\w\w))", "casa")    # ['ca', 'as', 'sa']
+
+Na tela, os achados aparecem como ╵ , porque são vazios. O que interessa
+está no grupo.
+
+Isso responde a perguntas como "quantas vezes aparece?". O count do Python
+também não conta os que se cruzam:
+
+    "abababa".count("aba")    # 2
+
+Onde se erra: ler o trecho em vez do grupo. O trecho é o que o padrão
+gastou, e ele não gastou nada:
+
+    [m[0] for m in re.finditer(r"(?=(\w\w))", "casa")]    # ['', '', '']

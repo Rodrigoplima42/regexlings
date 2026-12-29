@@ -1,0 +1,20 @@
+Trocar um lugar
+
+Entre dois símbolos sempre há um lugar, e um padrão feito só de condições
+acha lugares, e não símbolos. Uma troca ali não apaga nada, só acrescenta.
+Serve, por exemplo, para separar palavras grudadas:
+
+    re.sub(r"(?<=[a-z])(?=[A-Z])", " ", "precoFinal")    # 'preco Final'
+
+No exercício, a parte difícil é a que olha para a frente. Ela diz "daqui até
+o fim do número, só há grupos completos de três". O + repete o grupo, e o \b
+garante que não sobra nenhum algarismo.
+
+Para números de verdade, o Python faz isso sozinho, com a vírgula do inglês:
+
+    f"{1234567:,}"                      # '1,234,567'
+    f"{1234567:,}".replace(",", ".")    # '1.234.567'
+
+Onde se erra: usar o padrão em números com casas decimais. Em 3,14159, a
+parte depois da vírgula também tem mais de três algarismos, e ganha um ponto
+que não devia. A forma do Python só mexe na parte inteira.

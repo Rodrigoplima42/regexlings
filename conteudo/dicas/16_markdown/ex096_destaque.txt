@@ -1,0 +1,5 @@
+Os padrões estão certos. Em que ordem eles rodam?
+~
+Se o itálico vem antes, ele acha um asterisco dos dois que marcam o forte.
+~
+Troque as duas linhas de lugar: primeiro a do <strong>, depois a do <em>.

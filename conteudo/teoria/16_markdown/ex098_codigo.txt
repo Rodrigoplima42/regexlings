@@ -1,0 +1,25 @@
+Achar para deixar em paz
+
+Este é um dos truques mais úteis das regex: para não mexer em algo, ache-o.
+O que um achado leva não pode ser achado de novo, então o trecho protegido
+entra no padrão como a primeira alternativa, e a função o devolve como
+estava.
+
+Serve, por exemplo, para achar comentários sem se enganar com um # dentro de
+aspas. O grupo só existe na alternativa que interessa:
+
+    padrão  "[^"]*"|(#.*)
+    texto   cor = "#fff" # branco
+    guarda  None; # branco
+
+No primeiro achado, o das aspas, o grupo ficou vazio, e ele é ignorado.
+
+É assim também que os editores colorem código: um padrão grande, com uma
+alternativa para cada tipo de coisa. A cor da teoria que você está lendo sai
+de um desses.
+
+Onde se erra: perguntar só "if grupo", e não "is not None". Um grupo que
+participou e guardou o vazio também conta como falso em um if:
+
+    vazio = ""
+    bool(vazio), vazio is not None    # (False, True)

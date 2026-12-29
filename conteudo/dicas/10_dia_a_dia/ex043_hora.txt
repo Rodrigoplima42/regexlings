@@ -1,0 +1,6 @@
+Comece pelos minutos, que são mais fáceis: o primeiro algarismo vai de 0 a 5.
+~
+Nas horas, se o primeiro algarismo é 0 ou 1, o segundo pode ser qualquer um. Se
+é 2, o segundo vai só até 3.
+~
+As horas ficam (?:[01]\d|2[0-3]) e os minutos, [0-5]\d

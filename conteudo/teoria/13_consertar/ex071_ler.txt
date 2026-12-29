@@ -1,0 +1,24 @@
+Ler por partes
+
+Ninguém lê um padrão grande de uma vez. Corte-o em pedaços e diga cada um em
+português. Este tem quatro:
+
+    padrão  ^\d{2}:\d{2}(?::\d{2})?$
+    texto   08:15
+    acha    08:15
+    texto   08:15:30
+    acha    08:15:30
+
+- ^ e $: o texto inteiro.
+- \d{2}:\d{2}: dois algarismos, dois-pontos e mais dois.
+- (?: ... )?: um pedaço que pode faltar.
+- :\d{2}: dois-pontos e dois algarismos, os segundos.
+
+Comece pelas pontas e pelos parênteses, que dão a forma. Depois veja o que
+se repete e o que é opcional.
+
+Inventar textos é o melhor teste de leitura. Um que cabe mostra que você
+entendeu a forma. Um que quase cabe mostra que entendeu os limites.
+
+Onde se erra: não notar o que falta. Sem ^ e $, um padrão aceita o que quer
+que esteja em volta, e nada nele chama a atenção para isso.

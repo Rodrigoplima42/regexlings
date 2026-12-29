@@ -1,0 +1,5 @@
+São dois problemas: o traço, que pode faltar, e as pontas.
+~
+Um ? torna opcional o que vem antes dele. E \b é a borda de uma palavra.
+~
+A linha certa é: padrao = r"\b\d{5}-?\d{3}\b"

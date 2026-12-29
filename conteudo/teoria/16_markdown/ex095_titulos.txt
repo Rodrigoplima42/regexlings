@@ -1,0 +1,18 @@
+Contar com o tamanho do grupo
+
+Um grupo não diz quantas vezes algo se repetiu, mas guarda o texto, e o
+Python sabe medi-lo. É assim que os # viram um número:
+
+    achado = re.match(r"(>*) *(.+)", ">> oi")
+    len(achado[1]), achado[2]    # (2, 'oi')
+
+O limite de seis vem do HTML, que só tem títulos de h1 a h6. O espaço depois
+dos # é o que diferencia um título de uma #hashtag, e também o que barra o
+sétimo: depois de seis # , o padrão quer um espaço, e encontra outro # .
+
+O Markdown foi criado em 2004 por John Gruber, para que o texto fosse fácil
+de ler mesmo sem virar página. O GitHub, o Reddit e muitos blogs o adotaram.
+
+Onde se erra: esquecer o (?m). Sem ele, só a primeira linha do arquivo pode
+ser um título, e um teste de uma linha não mostra o problema. Esquecer o ^ é
+pior: qualquer # no meio de uma frase viraria um título.

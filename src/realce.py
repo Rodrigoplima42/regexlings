@@ -22,7 +22,7 @@ CORES_REGEX = {"classe": ciano, "grupo": magenta, "repeticao": amarelo}
 PARTES_PYTHON = re.compile(
     r"""
     (?P<texto>[fr]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))
-    |(?P<comentario>\#.*)
+    |(?P<comentario>(?:\#|//[ ]).*)
     |(?P<palavra>\b(?:PALAVRAS)\b)
     |(?P<tipo>\b[A-Z]\w*)
     |(?P<numero>\b\d[\d_]*(?:\.\d+)?\b)
@@ -32,8 +32,15 @@ PARTES_PYTHON = re.compile(
 CORES_PYTHON = {"texto": amarelo, "comentario": verde, "palavra": magenta, "tipo": ciano, "numero": amarelo}
 
 
+def _no_terminal(parte):
+    """Em um comando, só os textos entre aspas ganham cor."""
+    return amarelo(parte[0]) if parte.lastgroup == "texto" else parte[0]
+
+
 def colorir(linha):
     exemplo = ROTULO.fullmatch(linha)
+    if linha.startswith("    $ "):
+        return apagado("    $ ") + PARTES_PYTHON.sub(_no_terminal, linha.removeprefix("    $ "))
     if not exemplo:
         return PARTES_PYTHON.sub(lambda parte: CORES_PYTHON[parte.lastgroup](parte[0]), linha)
     rotulo, resto = exemplo["rotulo"], exemplo["resto"]

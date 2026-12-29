@@ -1,0 +1,23 @@
+Até onde vai uma regex
+
+Você fez um conversor em cerca de trinta linhas. Ele serve para textos
+simples, e mostra bem o limite: listas dentro de listas, ou um forte dentro
+de um link dentro de um item, pedem que se saiba o que está aberto. Uma
+regex não guarda isso.
+
+Por isso os leitores de verdade têm duas partes. A primeira usa regex para
+cortar o texto em peças. A segunda é um programa comum, que monta as peças
+umas dentro das outras. A descrição oficial do Markdown tem mais de 600
+exemplos.
+
+Regex é ótima para achar, conferir a forma, limpar e separar. Se o texto tem
+níveis, ou um dono com regras próprias, procure um leitor pronto.
+
+Onde se erra: na ordem dos passos. A proteção do < vem antes de tudo. Se
+viesse no fim, estragaria o HTML que o próprio programa escreveu:
+
+    import html
+    html.escape("<p>oi</p>")    # '&lt;p&gt;oi&lt;/p&gt;'
+
+Daqui em diante, o melhor exercício é a busca do seu editor, com a regex
+ligada.

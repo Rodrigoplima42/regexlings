@@ -1,0 +1,23 @@
+O dialeto do grep
+
+Além de não ter \d , o grep -E não tem a repetição preguiçosa nem as
+condições de espiar. Ele tem classes com nome, que vão dentro de colchetes:
+
+    $ echo 'sala 12' | grep -oE '[[:digit:]]+'
+    12
+
+Há ainda uma diferença que quase ninguém conhece. No Python, vale a primeira
+alternativa que servir. No grep, vale a mais comprida, em qualquer ordem:
+
+    re.search(r"a|ab", "abc")[0]    # 'a'
+    $ echo 'abc' | grep -oE 'a|ab'
+    ab
+
+Se precisar do dialeto que você já sabe, a opção -P usa o do Perl, que é
+quase igual ao do Python:
+
+    $ echo '10 kg, 5 m' | grep -oP '\d+(?= kg)'
+    10
+
+Onde se erra: copiar um \d para o grep -E e confiar no silêncio. Versões
+antigas nem avisam: procuram a letra d e mostram as linhas erradas.

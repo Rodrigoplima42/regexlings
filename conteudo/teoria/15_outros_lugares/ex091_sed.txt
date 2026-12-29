@@ -1,0 +1,26 @@
+Editar sem abrir
+
+O sed lê linha por linha, aplica o comando e mostra o resultado. O arquivo
+não muda. O nome vem de stream editor, um editor para textos que estão
+passando.
+
+No texto novo, o & é o trecho inteiro, como o \g<0> do Python:
+
+    $ echo 'sala 12' | sed -E 's/[0-9]+/<&>/'
+    sala <12>
+
+Um número no lugar do g escolhe qual dos achados trocar:
+
+    $ echo 'a-b-c' | sed 's/-/+/2'
+    a-b+c
+
+E o mesmo programa apaga linhas, com o d no fim:
+
+    $ printf 'um\n\ndois\n' | sed '/^$/d'
+    um
+    dois
+
+Onde se erra: gravar o resultado no próprio arquivo com > . O terminal
+esvazia o arquivo antes de o sed ler, e não sobra nada. Para mudar o
+arquivo, use -i , e com um sufixo, como em -i.bak, ele guarda uma cópia do
+original.

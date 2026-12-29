@@ -1,0 +1,5 @@
+O código é uma crase, tudo o que não é crase e outra crase.
+~
+O pedaço de dentro vai em um grupo chamado codigo: (?P<codigo>[^`]+)
+~
+A linha certa é: padrao = r"`(?P<codigo>[^`]+)`|\*\*(?P<forte>.+?)\*\*"

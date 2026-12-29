@@ -1,0 +1,7 @@
+São duas mudanças: uma no padrão e outra no texto novo.
+~
+No padrão, ponha parênteses em volta de \.\d{3}\.\d{3}
+~
+No novo, ponha \1 depois dos três primeiros asteriscos.
+~
+As linhas são: padrao = r"\d{3}(\.\d{3}\.\d{3})-\d{2}" e novo = r"***\1-**"

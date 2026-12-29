@@ -1,0 +1,21 @@
+Por onde a busca começa
+
+Um padrão que começa com letras fixas é rápido, porque o Python procura
+essas letras primeiro e só então confere o resto. Com .* no começo, todo
+lugar serve para começar, e de cada um ele vai até o fim da linha e volta.
+
+Quem escreve o .* costuma estar pensando na re.match, que só tenta no começo
+do texto. A re.search não precisa dele:
+
+    re.match(r".*b", "aab")[0]    # 'aab'
+    re.search(r"b", "aab")[0]     # 'b'
+
+No fim do padrão, o .* também só serve se você quer levar o resto da linha.
+Se a pergunta é "tem ou não tem?", tire.
+
+Se o .* for mesmo necessário, um ^ antes dele avisa que só há um lugar para
+começar.
+
+Onde se erra: medir a velocidade só com textos pequenos. Em uma linha comum,
+a diferença não aparece. Ela aparece em um arquivo em que tudo está em uma
+linha só, como os que os programas geram para outros programas.

@@ -1,0 +1,26 @@
+Funcionou enquanto era um só
+
+O guloso é o defeito mais comum em regex que "sempre funcionou". Com um par
+por linha, o máximo e o certo são iguais. Com dois, o máximo atravessa os
+dois:
+
+    padrão  \((.*)\)
+    texto   f(a) + g(b)
+    guarda  a) + g(b
+    padrão  \(([^)]*)\)
+    texto   f(a) + g(b)
+    guarda  a; b
+
+O conserto preguiçoso, com .*? , também serve aqui. A classe invertida é
+mais firme, porque diz o que o valor é: algo sem o sinal de fechar.
+
+Antes de escrever um padrão para um arquivo de configuração, veja se o
+formato já tem um leitor. O Python traz um para JSON, para TOML, para INI e
+para CSV.
+
+Onde se erra: trocar .* por [^"]+ e esquecer os valores vazios. O * aceita
+nada entre as aspas, e o + exige algo:
+
+    padrão  "[^"]+"
+    texto   a=""
+    acha    nada

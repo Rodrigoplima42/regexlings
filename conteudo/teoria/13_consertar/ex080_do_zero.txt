@@ -1,0 +1,22 @@
+Da frase ao padrão
+
+Uma descrição em português já traz o padrão, se for lida por partes. "Um v,
+números e, uma ou mais vezes, um ponto com outros números" vira, na mesma
+ordem:
+
+    padrão  \bv\d+(?:\.\d+)+\b
+    texto   da v1.9 para a v1.20.3
+    acha    v1.9, v1.20.3
+
+Vá por etapas: escreva a primeira parte, salve, veja as marcas, acrescente a
+seguinte. Deixe as pontas para o fim, porque com elas o padrão não acha nada
+até estar completo, e você perde as marcas pelo caminho.
+
+O código das encomendas segue uma regra internacional: as duas primeiras
+letras dizem o serviço, e as duas últimas, o país de origem. O nono
+algarismo é uma conta feita com os outros, que denuncia erros de digitação.
+Um padrão não faz essa conta.
+
+Onde se erra: preencher por conta própria o que a descrição não diz.
+Minúsculas servem? E se vier com espaços no meio? Pergunte a quem pediu, e
+transforme cada resposta em um texto de teste.

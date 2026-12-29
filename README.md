@@ -2,9 +2,9 @@
   <img src="logo.svg" alt="regexlings" width="520">
 </p>
 
-40 exercícios curtos para aprender expressões regulares, do primeiro padrão até ler o
-registro de um servidor. Você conserta o padrão, salva e vê na hora o que ele achou,
-marcado embaixo de cada texto:
+100 exercícios curtos para aprender expressões regulares, do primeiro padrão até um
+programa que transforma Markdown em HTML. Você conserta o padrão, salva e vê na hora o
+que ele achou, marcado embaixo de cada texto:
 
 ```
   padrão: <.+>
@@ -24,12 +24,13 @@ marcado embaixo de cada texto:
 >   tem ligação com ele.
 
 Precisa do Python 3.12 ou mais novo, que já vem na maioria das distribuições.
-Não há mais nada para instalar.
+Não há mais nada para instalar: os exercícios 89 a 92 usam o `grep` e o `sed`, que
+também já vêm no sistema.
 
 Os padrões são os do Python, mas quase tudo vale também em outras linguagens, nos
 editores de código e em comandos como o `grep -E`. A teoria avisa onde o JavaScript e
-outras são diferentes. Não é preciso saber programar: até o exercício 35, só se mexe no
-padrão. Do 36 ao 38, há um pouco de Python.
+outras são diferentes. Não é preciso saber programar: quase sempre, só se mexe no
+padrão. Um pouco de Python aparece a partir do 36, quando as regex entram em programas.
 
 ## Como usar
 
@@ -75,7 +76,14 @@ encontra o `teste.py`.
 | 30 a 32 | Vizinhança: `(?=...)`, `(?!...)` e `(?<=...)` |
 | 33 a 35 | Opções: `(?i)`, `(?m)` e padrões com comentários |
 | 36 a 39 | No código: `re.search`, `re.findall`, `re.sub` e o padrão que não termina |
-| 40 | Desafio final |
+| 40 | Desafio: o registro de um servidor |
+| 41 a 50 | No dia a dia: CEP, placa, hora, data, dinheiro, telefone, CPF, e-mail e endereços |
+| 51 a 60 | Limpar e trocar: espaços, vírgulas, dados escondidos e trocas com uma função |
+| 61 a 70 | A fundo: várias condições juntas, `(?!.*x)`, aspas com `\"` e `(?(1)...)` |
+| 71 a 80 | Ler e consertar regex dos outros |
+| 81 a 88 | Desempenho: padrões que travam, `a++` e o que deixar para o Python |
+| 89 a 94 | Fora do Python: `grep`, `sed` e o que muda no JavaScript |
+| 95 a 100 | Projeto: um conversor de Markdown para HTML |
 
 ## Como mexer no conteúdo
 

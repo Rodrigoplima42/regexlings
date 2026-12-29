@@ -1,0 +1,25 @@
+O bloco inteiro
+
+Para juntar linhas vizinhas, descreva uma linha com o fim dela e repita. O
+fim de linha precisa estar no padrão, ou a segunda volta não tem como
+começar:
+
+    re.findall(r"(?:.+\n)+", "a\nb\n\nc\n")    # ['a\nb\n', 'c\n']
+
+Isso acha parágrafos: o .+ não aceita uma linha vazia, e ela separa os
+blocos.
+
+O ^ dentro da repetição confere cada linha, e só funciona ali por causa do
+(?m).
+
+Repare na divisão do trabalho. O padrão de fora acha o bloco, e a função usa
+outro, menor, para as linhas dele. Dois padrões simples são mais fáceis de
+acertar do que um que faça tudo.
+
+Onde se erra: esquecer a última linha do arquivo, que pode não ter o \n no
+fim. Ela fica de fora, e só ela:
+
+    re.findall(r"(?:.+\n)+", "a\nb")    # ['a\n']
+
+Um jeito é tornar o \n opcional. Outro é acrescentar um ao texto antes de
+começar.

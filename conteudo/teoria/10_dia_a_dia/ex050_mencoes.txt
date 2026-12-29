@@ -1,0 +1,23 @@
+Borda sem \b
+
+O \b só vê a borda entre um \w e outra coisa. Se o que você procura começa
+ou termina com um símbolo, ele atrapalha mais do que ajuda. No exercício 21,
+ele não achava "C++". Com espaços no lugar das bordas, acha:
+
+    padrão  (?<!\S)C\+\+(?!\S)
+    texto   uso C++ aqui
+    acha    C++
+
+São duas negações: "antes não há algo que não seja espaço". Parece
+complicado, mas é o que faz a condição valer também no começo do texto, onde
+não há símbolo nenhum. A forma direta, (?<=\s), exige um espaço de verdade e
+falha ali:
+
+    padrão  (?<=\s)@\w+
+    texto   @ana e @bia
+    acha    @bia
+
+Onde se erra: pôr o espaço no próprio padrão, sem condição. Além de perder o
+começo do texto, ele vem no resultado:
+
+    re.findall(r"\s@\w+", "@ana e @bia")    # [' @bia']

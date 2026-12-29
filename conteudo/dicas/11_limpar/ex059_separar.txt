@@ -1,0 +1,7 @@
+São três separadores possíveis, cada um com um símbolo só.
+~
+Use colchetes para os três: [,;/]
+~
+Para os espaços sumirem, eles precisam fazer parte do que o padrão acha.
+~
+A linha certa é: itens = re.split(r"\s*[,;/]\s*", compras)

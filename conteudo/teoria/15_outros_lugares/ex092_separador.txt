@@ -1,0 +1,22 @@
+O separador é você quem escolhe
+
+O símbolo que vem logo depois do s é o separador, seja qual for. A barra é
+só o costume. Para caminhos de pastas, qualquer outro fica melhor:
+
+    $ echo '/usr/bin' | sed 's/\//:/g'
+    :usr:bin
+    $ echo '/usr/bin' | sed 's|/|:|g'
+    :usr:bin
+
+A mensagem "unknown option to s" quase sempre quer dizer isso: o comando
+acabou antes do que você pensava, e o que sobrou foi lido como opção.
+
+O JavaScript e o Perl também põem os padrões entre barras, e têm o mesmo
+problema. No Python, o padrão é um texto entre aspas, e o que incomoda são
+as aspas.
+
+Onde se erra: escolher um separador que o padrão usa. Com | , não dá para
+escrever alternativas; com # , não dá para procurar um # . Aqui, o # serve:
+
+    $ echo 'a, b e c' | sed -E 's#a|b#x#g'
+    x, x e c

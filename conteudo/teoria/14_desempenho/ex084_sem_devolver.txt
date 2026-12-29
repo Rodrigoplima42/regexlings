@@ -1,0 +1,23 @@
+Sem voltar atrás
+
+Quando o resto do padrão não cabe, uma repetição comum devolve um símbolo e
+tenta de novo. É isso que faz \w+\d achar "abc1": o \w+ leva tudo, inclusive
+o 1, e depois o devolve. A possessiva não devolve, e o \d fica sem nada:
+
+    padrão  \w+\d
+    texto   abc1
+    acha    abc1
+    padrão  \w++\d
+    texto   abc1
+    acha    nada
+
+O + a mais funciona depois de qualquer repetição: *+ , ?+ e {2,4}+ .
+
+Use-a quando o que vem depois não pode estar no que ela pegou. É uma forma
+de dizer "isto aqui é uma peça inteira, ou nada".
+
+As possessivas chegaram ao Python na versão 3.11. O PHP, o Java e o Ruby já
+as tinham. O JavaScript e o Go não têm.
+
+Onde se erra: ler ++ como "um ou mais, uma ou mais vezes". O segundo + não
+repete nada. Ele só muda o jeito do primeiro.

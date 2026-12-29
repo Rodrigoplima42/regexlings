@@ -1,0 +1,5 @@
+O texto que passou sem dever termina com um \n , o fim de linha.
+~
+Troque o símbolo do fim por aquele que não aceita nada depois.
+~
+A linha certa é: padrao = r"^[A-Z]{2}\d{4}\Z"

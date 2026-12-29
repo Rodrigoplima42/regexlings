@@ -1,0 +1,5 @@
+No começo, é ^\s+ . Como fica no fim?
+~
+No fim, o $ vem depois dos espaços: \s+$
+~
+A linha certa é: padrao = r"^\s+|\s+$"

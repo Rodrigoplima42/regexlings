@@ -1,0 +1,20 @@
+O fim de verdade
+
+O $ do Python existe para ler linhas de arquivos, que terminam com \n . Para
+conferir um dado, essa tolerância atrapalha:
+
+    bool(re.search(r"^\d+$", "7\n"))     # True
+    bool(re.fullmatch(r"\d+", "7\n"))    # False
+
+A re.fullmatch dispensa as pontas e não tem a tolerância. É a forma mais
+segura de conferir um texto inteiro no Python.
+
+O fim de linha costuma vir de um arquivo, do terminal ou de algo que alguém
+copiou e colou. Limpe antes de conferir:
+
+    "7\n".strip()    # '7'
+
+Onde se erra: levar o \Z para outra linguagem. Em Java, em PHP e em Perl, é
+o \Z que tem a tolerância, e o fim de verdade é o \z , minúsculo. O Python
+só passou a aceitar o \z na versão 3.14. No JavaScript, não existe nenhum
+dos dois, e o $ já é rigoroso.

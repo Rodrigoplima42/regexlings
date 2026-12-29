@@ -1,0 +1,5 @@
+Um "kk" pode ser lido como kk ou como k e outro k.
+~
+Uma das alternativas não faz falta nenhuma, por causa do + de fora.
+~
+A linha certa é: padrao = r"^(?:k|rs)+$"

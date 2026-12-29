@@ -1,0 +1,5 @@
+O padrão descreve um item: a linha com traço e o fim dela. Falta repeti-lo.
+~
+Ponha o item inteiro, com o \n , em um grupo que não guarda, e repita o grupo.
+~
+A linha certa é: padrao = r"(?m)(?:^- .+\n)+"

@@ -1,0 +1,5 @@
+A forma já está conferida. O que falta é olhar os valores.
+~
+O all(...) do enunciado serve, com o limite e a lista trocados.
+~
+A linha certa é: return all(int(n) <= 255 for n in achado.groups())

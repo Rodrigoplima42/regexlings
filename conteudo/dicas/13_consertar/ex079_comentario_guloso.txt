@@ -1,0 +1,5 @@
+Para a regex, a segunda linha inteira é um comentário, e sobra só "pedido".
+~
+Ponha uma barra antes do primeiro # da segunda linha.
+~
+Na primeira linha, falta o espaço. Logo depois da palavra, ponha [ ]

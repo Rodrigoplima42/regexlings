@@ -1,0 +1,27 @@
+Um "e" feito de condições
+
+A barra em pé é o "ou" das regex. O "e" não tem símbolo, mas condições
+seguidas fazem esse papel: todas são conferidas do mesmo lugar, e basta uma
+falhar para o padrão inteiro falhar. Uma delas pode ser negativa:
+
+    padrão  ^(?!\d+$)\w{4,}$
+    texto   a2026
+    acha    a2026
+    texto   2026
+    acha    nada
+
+Ali está escrito: não pode ser só de algarismos, e tem quatro símbolos ou
+mais.
+
+Em um programa, muitas vezes é melhor fazer uma conferência por linha.
+Assim, dá para dizer à pessoa qual regra ela não cumpriu, em vez de só
+"inválido".
+
+Onde se erra: esquecer o .* dentro da condição. Sem ele, ela só olha o
+símbolo seguinte, que ali é o primeiro:
+
+    padrão  ^(?=\d)\w+$
+    texto   a7
+    acha    nada
+    texto   7a
+    acha    7a

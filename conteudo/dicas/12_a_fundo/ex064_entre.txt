@@ -1,0 +1,7 @@
+São dois problemas: os colchetes saem no resultado, e o .* vai longe demais.
+~
+O colchete que abre vira (?<=\[) , e o que fecha vira (?=\])
+~
+No meio, em vez de .* , aceite tudo menos o ] , com [^\]]*
+~
+A linha certa é: padrao = r"(?<=\[)[^\]]*(?=\])"

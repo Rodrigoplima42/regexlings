@@ -1,0 +1,25 @@
+Um algarismo de cada vez
+
+Os colchetes não leem números. Eles leem símbolos, e o traço liga dois
+deles. Por isso [0-10] é "de 0 a 1, ou 0". Quem escreve [1-31] para os dias
+do mês cai na mesma armadilha: ali há a faixa de 1 a 3, e mais o 1.
+
+    padrão  [1-31]
+    texto   1 2 3 4 5
+    acha    1, 2, 3
+
+Com alternativas de tamanhos diferentes, a ordem pode importar. Sem as
+pontas, a regex fica com a primeira que servir:
+
+    padrão  \d|10
+    texto   10
+    acha    1, 0
+    padrão  10|\d
+    texto   10
+    acha    10
+
+Com ^ e $ , tanto faz: se a primeira não chega ao fim, ela tenta a outra.
+
+Onde se erra: consertar um padrão desses olhando só os textos que ele
+recusou. Este também aceitava coisas certas por acaso, como o 0 e o 1, e
+parecia estar quase pronto.

@@ -1,0 +1,20 @@
+Uma função no lugar do texto
+
+A re.sub chama a função uma vez para cada trecho achado e põe no lugar o que
+ela devolver. A função recebe o mesmo objeto da re.search, com o trecho, os
+grupos e a posição:
+
+    def por_extenso(achado):
+        return {"1": "um", "2": "dois"}[achado[0]]
+    re.sub(r"\d", por_extenso, "1 e 2")    # 'um e dois'
+
+Para algo curto, um lambda evita criar um nome:
+
+    re.sub(r"\w+", lambda m: m[0][::-1], "roma amor")    # 'amor roma'
+
+O que a regex acha é sempre texto. Contas pedem int ou float na entrada, e
+str na saída.
+
+Onde se erra: escrever os parênteses ao passar a função. Com por_extenso,
+você entrega a função para a re.sub chamar. Com por_extenso(), você mesmo a
+chama, sem achado nenhum, e o programa cai antes de a troca começar.

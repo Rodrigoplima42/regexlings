@@ -1,0 +1,5 @@
+Os dois grupos com nome precisam de um P.
+~
+O i do fim, que faz tanto faz maiúscula ou minúscula, ficou para trás.
+~
+A linha certa é: padrao = r"(?i)^(?P<dia>\d+)/(?P<mes>jan|fev|mar)$"

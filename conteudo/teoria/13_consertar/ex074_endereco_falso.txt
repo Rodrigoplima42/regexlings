@@ -1,0 +1,22 @@
+Quando o padrão é a porta
+
+Em uma busca, um padrão frouxo mostra um resultado a mais. Em uma
+conferência de segurança, ele deixa alguém entrar. Aqui, "começa com" não
+bastava: quem escreve o endereço escolhe o que vem depois.
+
+Endereços têm outras armadilhas. O que vem antes de um @ não é o site, e sim
+um nome de usuário. Quem olha depressa se engana, e um padrão também:
+
+    from urllib.parse import urlsplit
+    falso = "https://loja.example@golpe.example/"
+    urlsplit(falso).hostname    # 'golpe.example'
+
+Por isso, o mais seguro é não usar regex: separe o endereço com a função
+pronta e compare o site inteiro com ==.
+
+    urlsplit("https://loja.example/mapa").hostname    # 'loja.example'
+
+Onde se erra: montar o padrão com um texto que veio de fora, sem as barras.
+Os pontos dele viram curingas. A re.escape resolve:
+
+    re.escape("loja.example")    # 'loja\\.example'

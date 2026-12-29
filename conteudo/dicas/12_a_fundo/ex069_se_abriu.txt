@@ -1,0 +1,7 @@
+Guarde o parêntese que abre em um grupo, e deixe o grupo opcional.
+~
+O começo fica ^(\()? : um parêntese de verdade dentro de um que guarda.
+~
+O fim fica (?(1)\)) : se o grupo 1 achou algo, um parêntese que fecha.
+~
+A linha certa é: padrao = r"^(\()?\d{2}(?(1)\))$"

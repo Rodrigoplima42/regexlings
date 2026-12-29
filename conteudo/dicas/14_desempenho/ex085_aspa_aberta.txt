@@ -1,0 +1,5 @@
+O + e o * dividem o mesmo texto de muitas maneiras.
+~
+Deixe o + possessivo, com outro + . Tirar o + também resolve.
+~
+A linha certa é: padrao = r'"(?:[^"\\]++|\\.)*"'

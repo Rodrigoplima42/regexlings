@@ -1,0 +1,5 @@
+O segundo "aba" começa com a última letra do primeiro, que já foi gasta.
+~
+Ponha o grupo inteiro dentro de (?= )
+~
+A linha certa é: padrao = r"(?=(aba))"

@@ -1,0 +1,5 @@
+O .* leva o máximo que consegue, e o máximo vai até a última aspa da linha.
+~
+O valor é feito de tudo o que não é aspa, e pode estar vazio.
+~
+A linha certa é: padrao = r'(\w+)="([^"]*)"'

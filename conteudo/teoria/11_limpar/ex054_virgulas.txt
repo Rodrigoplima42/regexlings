@@ -1,0 +1,25 @@
+Levar o que está em volta
+
+Uma troca só mexe no que foi achado. Se é preciso arrumar a vizinhança, ela
+precisa entrar no padrão. O asterisco serve bem: leva os espaços se houver,
+e não reclama se não houver.
+
+    padrão     \s*=\s*
+    texto      cor=azul
+    troca por  :
+    vira       cor:azul
+    texto      cor  = azul
+    troca por  :
+    vira       cor:azul
+
+Assim, todos os jeitos de escrever acabam iguais. Isso se chama normalizar,
+e costuma ser o primeiro passo antes de comparar ou de separar textos.
+
+Onde se erra: esquecer que a vírgula tem outro trabalho em português. Em
+"3,5 kg", ela não separa nada. Uma condição a protege, se depois dela vier
+um algarismo:
+
+    re.sub(r",(?!\d)", ";", "3,5 kg,mel")    # '3,5 kg;mel'
+
+Mas aí uma lista como "1,2,3" fica sem trocar. Só quem conhece os dados sabe
+qual dos dois casos importa.

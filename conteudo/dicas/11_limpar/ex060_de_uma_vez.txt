@@ -1,0 +1,5 @@
+Primeiro o padrão: ele precisa achar as duas palavras.
+~
+Agora a função: achado[0] é a palavra achada, e o dicionário diz a contrária.
+~
+O padrão é r"quente|frio", e a função devolve trocas[achado[0]]

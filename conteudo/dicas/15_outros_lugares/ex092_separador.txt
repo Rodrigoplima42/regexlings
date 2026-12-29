@@ -1,0 +1,7 @@
+O sed achou que o padrão acabava na primeira barra da data.
+~
+São três separadores: antes do padrão, entre ele e o texto novo, e no fim.
+Troque só esses três por # .
+~
+A linha certa é:
+comando = r"sed -E 's#([0-9]+)/([0-9]+)/([0-9]+)#\3-\2-\1#' datas.txt"

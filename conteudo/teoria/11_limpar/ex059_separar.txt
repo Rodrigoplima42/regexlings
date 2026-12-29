@@ -1,0 +1,21 @@
+Os pedaços entre os achados
+
+A re.split é o contrário da re.findall: devolve o que não foi achado. Se o
+padrão tem um grupo, ela devolve também o que ele guardou, no meio dos
+pedaços:
+
+    re.split(r"[+-]", "1+2-3")      # ['1', '2', '3']
+    re.split(r"([+-])", "1+2-3")    # ['1', '+', '2', '-', '3']
+
+Isso é útil para não perder os sinais de uma conta. O maxsplit limita os
+cortes, e o resto fica inteiro no último pedaço:
+
+    re.split(r": *", "hora: 08:15", maxsplit=1)    # ['hora', '08:15']
+
+Se o separador é sempre o mesmo texto, o split comum basta, sem regex.
+
+Onde se erra: esquecer os vazios. Dois separadores seguidos têm um pedaço
+vazio no meio, e um no fim do texto deixa outro:
+
+    re.split(r",", "a,,b,")          # ['a', '', 'b', '']
+    re.findall(r"[^,]+", "a,,b,")    # ['a', 'b']

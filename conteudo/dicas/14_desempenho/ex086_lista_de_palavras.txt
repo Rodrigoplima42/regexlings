@@ -1,0 +1,5 @@
+Leia o padrão que apareceu na tela: o que c++ e .net querem dizer em uma regex?
+~
+Troque linguagens, dentro do join, por map(re.escape, linguagens)
+~
+A linha certa é: padrao = "|".join(map(re.escape, linguagens))

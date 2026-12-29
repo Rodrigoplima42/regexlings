@@ -1,0 +1,19 @@
+Dialetos
+
+Quase toda linguagem tem regex, e o miolo é igual: classes, repetições,
+grupos e pontas. O que muda está nas bordas. No JavaScript, \w só conhece
+letras sem acento, e as de outras línguas têm um código próprio:
+
+    "pão".match(/\w+/g)        // [ 'p', 'o' ]
+    "pão".match(/\p{L}+/gu)    // [ 'pão' ]
+
+O que existe no Python e não no JavaScript: (?P<nome>), \A, \Z, a opção de
+comentários, as repetições possessivas e (?(1)...). O que existe lá e não
+aqui: \p{L} e o olhar para trás de tamanho variável.
+
+    "a12".match(/(?<=a\d*)2/)[0]    // 2
+
+Onde se erra: testar um padrão em um site e colar no programa. Esses sites
+têm um menu para escolher a linguagem, e o que vem marcado raramente é o
+Python. O erro bom é o que aparece logo, como o do ?<dia>. O ruim é o \w ,
+que funciona nos dois e acha coisas diferentes.

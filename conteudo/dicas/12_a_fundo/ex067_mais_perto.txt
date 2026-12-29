@@ -1,0 +1,5 @@
+O padrão começou no primeiro "ini". Entre o começo e o fim não pode haver outro.
+~
+Troque o ponto por (?:(?!ini).) , que é "um símbolo, se ali não começa um ini".
+~
+A linha certa é: padrao = r"ini(?:(?!ini).)*fim"

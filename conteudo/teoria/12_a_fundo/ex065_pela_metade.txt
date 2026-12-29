@@ -1,0 +1,26 @@
+A regex insiste
+
+Uma condição negativa não encerra a busca. Ela só recusa aquele lugar, e a
+regex passa para o seguinte. Se o padrão puder começar no meio de algo, ele
+vai:
+
+    padrão  (?<!@)\w+
+    texto   @ana
+    acha    na
+    padrão  (?<!@)\b\w+
+    texto   @ana
+    acha    nada
+
+O conserto é sempre o mesmo: dizer onde o padrão pode começar.
+
+Para trás, o Python pede um tamanho fixo. Se há duas coisas de tamanhos
+diferentes a recusar, ponha uma condição depois da outra. As duas são
+conferidas do mesmo lugar:
+
+    padrão  (?<!R\$)(?<!USD)\b\d+
+    texto   R$5 USD7 9
+    acha    9
+
+Onde se erra: contar com um espaço só. Se alguém escrever dois entre o R$ e
+o número, a condição não reconhece mais o preço, e ele passa. Junte os
+espaços antes, como no exercício 51.

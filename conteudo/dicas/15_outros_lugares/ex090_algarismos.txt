@@ -1,0 +1,5 @@
+Sem o \d , o grep procurou a letra d. Troque-o pela faixa de algarismos.
+~
+Agora saem as linhas certas, mas inteiras. Falta a opção -o.
+~
+A linha certa é: comando = r"grep -oE '[0-9]+' vendas.txt"

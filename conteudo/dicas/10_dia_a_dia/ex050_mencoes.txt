@@ -1,0 +1,5 @@
+O que há logo antes do @ em um e-mail? E em uma menção?
+~
+Ponha no começo do padrão uma condição sobre o que não pode vir antes.
+~
+A linha certa é: padrao = r"(?<!\S)[@#]\w+"

@@ -1,0 +1,22 @@
+O fim de linha é um símbolo
+
+Um texto de várias linhas é uma fila só de símbolos, com um \n onde cada
+linha acaba. Uma linha vazia são dois seguidos:
+
+    len("a\n\nb")            # 4
+    "a\n\nb".splitlines()    # ['a', '', 'b']
+
+No Windows, cada linha acaba com dois símbolos, \r\n, e um padrão feito para
+\n não os reconhece em sequência. É comum padronizar isso antes de tudo:
+
+    re.sub(r"\r\n?", "\n", "a\r\nb")    # 'a\nb'
+
+O texto novo "\n\n" pode ir sem o r: o Python já faz os fins de linha. Com o
+r também funciona, porque a re.sub entende \n no texto novo.
+
+Onde se erra: esquecer as linhas que parecem vazias e têm espaços. Entre um
+\n e o outro há algo, e a sequência se quebra:
+
+    padrão  \n\n
+    texto   a\n \nb
+    acha    nada

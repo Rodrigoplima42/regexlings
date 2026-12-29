@@ -1,0 +1,7 @@
+Escreva uma parte de cada vez, salve e veja nas marcas até onde chegou.
+~
+Duas maiúsculas são [A-Z]{2} , e nove algarismos, \d{9}
+~
+Para não aceitar letras grudadas, use a borda da palavra nas duas pontas.
+~
+A linha certa é: padrao = r"\b[A-Z]{2}\d{9}[A-Z]{2}\b"

@@ -1,0 +1,17 @@
+Guardar para devolver
+
+Quando só uma parte do que foi achado deve mudar, há dois caminhos. O
+primeiro é guardar o que fica e devolvê-lo no texto novo. O segundo é usar
+condições, que não levam o que está em volta:
+
+    re.sub(r"(\w)\w*@", r"\1***@", "ana@casa")        # 'a***@casa'
+    re.sub(r"(?<=\b\w)\w*(?=@)", "***", "ana@casa")    # 'a***@casa'
+
+Com condições, dá para esconder tudo menos o fim, seja qual for o tamanho.
+Cada algarismo só é trocado se ainda houver quatro depois dele:
+
+    re.sub(r"\d(?=\d{4})", "*", "1234567890")    # '******7890'
+
+Onde se erra: achar que esconder na tela basta. O dado inteiro continua no
+arquivo de registro, no banco e no que o programa manda para o navegador. O
+certo é trocar antes de gravar ou de enviar, e não na hora de mostrar.

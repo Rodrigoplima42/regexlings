@@ -1,0 +1,20 @@
+O texto novo tem regras próprias
+
+No texto novo só existem três coisas: letras comuns, os códigos como \n, e
+os grupos. Um grupo pode ser chamado de três jeitos: \1, \g<1> e \g<nome>. O
+\g<0> é o trecho inteiro, e não precisa de parênteses no padrão:
+
+    re.sub(r"\d+", r"<\g<0>>", "sala 12")    # 'sala <12>'
+
+O mesmo texto novo serve para um achado só, com o expand:
+
+    achado = re.search(r"(?P<a>\w)-(?P<b>\w)", "x-y")
+    achado.expand(r"\g<b>-\g<a>")    # 'y-x'
+
+O nome não muda o número: o primeiro grupo com nome também é o \1.
+
+Onde se erra: usar (?P=nome) no texto novo. Essa forma é do padrão, e serve
+para exigir de novo o que já foi achado. No texto novo, ela sai como está
+escrita:
+
+    re.sub(r"(?P<x>a)", r"(?P=x)", "a")    # '(?P=x)'

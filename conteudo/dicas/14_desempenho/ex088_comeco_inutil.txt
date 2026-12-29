@@ -1,0 +1,5 @@
+O que o .* acrescenta ao que é guardado?
+~
+Nada. Tire-o.
+~
+A linha certa é: padrao = r"erro (\d+)"

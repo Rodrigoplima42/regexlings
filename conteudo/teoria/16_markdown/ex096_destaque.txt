@@ -1,0 +1,23 @@
+O maior primeiro
+
+Quando um sinal é o começo de outro, a troca do maior vem antes. É a mesma
+regra das alternativas, agora entre trocas:
+
+    t = "a <= b"
+    t.replace("<", "menor que").replace("<=", "até")    # 'a menor que= b'
+    t.replace("<=", "até").replace("<", "menor que")    # 'a até b'
+
+A outra saída é fazer o padrão menor recusar o maior, com condições dos dois
+lados. Aí a ordem não importa, mas o padrão fica mais difícil de ler:
+
+    padrão  (?<!=)=(?!=)
+    texto   a = b == c
+    acha    =
+
+Onde se erra: aceitar um asterisco solto como marca. Em uma conta, eles são
+só asteriscos, e o texto entre dois deles vira itálico sem ninguém pedir:
+
+    re.findall(r"\*(.+?)\*", "2 * 3 * 4")    # [' 3 ']
+
+O Markdown de verdade exige que não haja espaço logo depois do asterisco que
+abre, nem logo antes do que fecha.

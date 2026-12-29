@@ -1,0 +1,21 @@
+Cercar sem levar
+
+Há dois jeitos de ficar só com o miolo. Com condições, o trecho achado já é
+o miolo. Com um grupo, o trecho tem as bordas, e o grupo não. A re.findall,
+que devolve os grupos, deixa o segundo bem curto:
+
+    re.findall(r"<(\w+)>", "<b> e <i>")    # ['b', 'i']
+
+As condições são melhores quando o que importa é o trecho, como na busca de
+um editor ou em uma troca que não deve mexer nas bordas.
+
+Nenhum dos dois entende um par dentro do outro, como em [a [b] c]. Para
+isso, é preciso contar quantos estão abertos, e uma regex do Python não
+conta.
+
+Onde se erra: usar condições quando o sinal é o mesmo dos dois lados. A aspa
+que fecha não foi gasta, e serve de novo como se abrisse. O que está fora
+das aspas também parece estar entre duas:
+
+    re.findall(r'(?<=")[^"]+(?=")', '"um" e "2"')    # ['um', ' e ', '2']
+    re.findall(r'"([^"]+)"', '"um" e "2"')           # ['um', '2']

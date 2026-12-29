@@ -1,0 +1,7 @@
+Em Python, um texto vezes 2 é o texto escrito duas vezes.
+~
+Passe achado[0] para número com int(...) antes de multiplicar.
+~
+A função precisa devolver um texto. Passe o resultado por str(...).
+~
+A linha certa é: return str(int(achado[0]) * 2)

@@ -1,0 +1,22 @@
+O que a troca faz
+
+A re.sub acha os trechos como a re.findall, da esquerda para a direita, e
+põe o texto novo no lugar de cada um. O que não foi achado fica como estava.
+Com count, ela para antes:
+
+    re.sub(r"a", "o", "banana")             # 'bonono'
+    re.sub(r"a", "o", "banana", count=1)    # 'bonana'
+
+O texto pode ter outros espaços além do comum: o tab, o fim de linha, o que
+não quebra. O \s aceita todos, e por isso junta linhas também:
+
+    re.sub(r"\s+", " ", "um\ndois")    # 'um dois'
+
+Para esse caso, o Python tem um atalho sem regex, que ainda limpa as pontas:
+
+    " ".join("  um   dois ".split())    # 'um dois'
+
+Onde se erra: usar * no lugar do + . Ele acha também o vazio, e a troca
+enfia o texto novo entre as letras:
+
+    re.sub(r" *", "-", "ab")    # '-a-b-'

@@ -1,0 +1,22 @@
+Os textos da borda
+
+Dois padrões que acertam os exemplos comuns costumam discordar nos casos
+extremos. Vale ter uma lista deles à mão: o texto vazio, um símbolo só, o
+separador no começo, no fim ou dobrado, e um pedaço a mais.
+
+O Python pode procurar as diferenças por você:
+
+    textos = ["", "1", "12", "a"]
+    um, outro = r"\d*", r"\d+"
+    f = re.fullmatch
+    [t for t in textos if bool(f(um, t)) != bool(f(outro, t))]    # ['']
+
+Até \d e [0-9] são diferentes. No Python, \d aceita os algarismos de todas
+as escritas do mundo, como os do árabe:
+
+    bool(re.fullmatch(r"\d", "\u0663"))       # True
+    bool(re.fullmatch(r"[0-9]", "\u0663"))    # False
+
+Onde se erra: trocar um padrão por outro "mais simples" sem comparar os
+dois. Guarde os textos que os separam: eles viram testes, e avisam se alguém
+fizer a mesma troca no futuro.

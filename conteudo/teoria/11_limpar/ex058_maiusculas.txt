@@ -1,0 +1,21 @@
+Recusar antes de começar
+
+A condição negativa logo depois de um \b funciona como um porteiro: olha a
+palavra que vem e decide se ela entra. O \b de dentro garante que a palavra
+recusada é a inteira, e não o começo de outra:
+
+    padrão  \b(?!um\b)\w+
+    texto   um dois umbigo
+    acha    dois, umbigo
+    padrão  \b(?!um)\w+
+    texto   um dois umbigo
+    acha    dois
+
+O Python tem o title, que põe maiúscula em toda palavra. Ele não conhece as
+exceções, e para ele um apóstrofo também começa uma palavra:
+
+    "copo d'água".title()    # "Copo D'Água"
+
+Onde se erra: esperar que uma regra só sirva para todos os nomes. Há "das",
+"e", "von", "McDonald". Um programa de verdade guarda o nome como a pessoa o
+escreveu, e deixa que ela decida.

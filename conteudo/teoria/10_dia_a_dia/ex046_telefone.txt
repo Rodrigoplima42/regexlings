@@ -1,0 +1,22 @@
+Quanto mais opcional, mais passa
+
+Cada ? dobra o número de formas aceitas. Com cinco, são 32, e ninguém pensou
+em todas elas. Algumas são estranhas, como a que abre um parêntese e não
+fecha:
+
+    padrão  \(?\d\d\)?
+    texto   (98
+    acha    (98
+
+Às vezes isso não importa. Se importar, há dois caminhos. Um é escrever as
+formas boas como alternativas. O outro é limpar primeiro e conferir depois:
+
+    so_numeros = re.sub(r"\D", "", "(98) 90000-1234")
+    so_numeros    # '98900001234'
+    len(so_numeros) in (10, 11)    # True
+
+O segundo costuma ser melhor para o que alguém digita: aceita qualquer jeito
+de escrever, e o programa guarda sempre o mesmo.
+
+Onde se erra: recusar o que a pessoa escreveu por causa de um espaço. Se o
+programa sabe tirar o espaço, não há por que reclamar dele.

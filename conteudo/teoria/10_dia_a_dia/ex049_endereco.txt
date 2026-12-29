@@ -1,0 +1,27 @@
+As peças de um endereço
+
+Um grupo opcional que não apareceu vale None, e é preciso contar com isso no
+código. O or resolve em uma linha:
+
+    achado = re.search(r"(\w+)(/\w*)?", "casa")
+    achado.groups()     # ('casa', None)
+    achado[2] or "/"    # '/'
+
+Um endereço completo pode ter ainda uma porta, uma busca depois do ? e um
+lugar na página depois do # . Para separar tudo isso, o Python já tem uma
+função:
+
+    from urllib.parse import urlsplit
+    partes = urlsplit("https://example.com:8080/a?b=1")
+    partes.hostname, partes.port    # ('example.com', 8080)
+    partes.query                    # 'b=1'
+
+Use a regex para achar os endereços no meio de um texto, e a função para
+abrir cada um.
+
+Onde se erra: usar \S+ para tudo. Em uma frase, ele leva a pontuação que vem
+grudada no fim:
+
+    padrão  https?://\S+
+    texto   (veja https://example.com)
+    acha    https://example.com)

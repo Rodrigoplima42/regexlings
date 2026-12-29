@@ -1,0 +1,22 @@
+Padrões montados por um programa
+
+Quando o padrão sai de uma lista, o programa precisa cuidar do que uma
+pessoa cuidaria: as barras e a ordem. A primeira alternativa que servir é a
+que vale, então as palavras compridas vêm antes:
+
+    palavras = ["mar", "maresia"]
+    "|".join(sorted(palavras, key=len, reverse=True))    # 'maresia|mar'
+
+Se houver algo antes ou depois da lista, ponha parênteses em volta dela, ou
+o | vai dividir o padrão inteiro.
+
+O c++ sem as barras nem deu erro, e o motivo você já conhece: desde o Python
+3.11, ele é um c com repetição possessiva. Antes, o programa cairia com
+"multiple repeat".
+
+Onde se erra: esquecer que a lista pode estar vazia. O padrão fica vazio, e
+o vazio está em todo lugar:
+
+    re.findall("|".join([]), "ab")    # ['', '', '']
+
+Confira antes se há algo para procurar.

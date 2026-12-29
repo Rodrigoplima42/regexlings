@@ -1,0 +1,25 @@
+De onde vem o nome
+
+Nos anos 1970, para mostrar as linhas com um padrão no editor ed,
+escrevia-se g/re/p: em todo o arquivo, a regex, imprimir. O comando virou um
+programa, e o programa ficou com o nome.
+
+O dialeto antigo se chama básico, e nele a barra dá poder em vez de tirar. O
+grep do Linux aceita \| e \+ assim. Com -E, é como você conhece:
+
+    $ printf 'sol\nlua\nmar\n' | grep 'sol\|mar'
+    sol
+    mar
+    $ printf 'sol\nlua\nmar\n' | grep -E 'sol|mar'
+    sol
+    mar
+
+Outras opções úteis: -i não diferencia maiúsculas, -v mostra as linhas que
+não servem, -c conta, e -n põe o número da linha:
+
+    $ printf 'sol\nlua\n' | grep -n 'lua'
+    2:lua
+
+Onde se erra: deixar o padrão sem aspas. O terminal também tem símbolos
+especiais, como * e | , e mexe neles antes de o grep ver. Use sempre aspas
+simples.

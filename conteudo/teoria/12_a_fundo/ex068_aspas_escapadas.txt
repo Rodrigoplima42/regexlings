@@ -1,0 +1,24 @@
+A barra que protege
+
+Escapar é pôr um sinal antes de um símbolo para tirar o papel especial dele.
+O Python faz isso com \" , e muitos formatos fazem parecido. Para ler, a
+regra tem dois casos: um símbolo comum, ou o sinal com o que vier depois.
+Aqui, a barra protege o separador:
+
+    padrão  (?:[^|\\]|\\.)+
+    texto   a\|b|c
+    acha    a\|b, c
+
+Os dois casos não se misturam. O primeiro recusa a barra, então ela só pode
+ser lida no segundo, que leva dois símbolos de uma vez. É isso que impede o
+padrão de parar em um separador protegido.
+
+Uma barra protegida por outra, \\, também sai certa: o segundo caso leva as
+duas, e a aspa seguinte volta a ser o fim.
+
+Onde se erra: olhar só para trás, com (?<!\\)" . Isso acha uma aspa sem
+barra antes, mas erra quando a barra é que estava protegida:
+
+    padrão  (?<!\\)"
+    texto   "fim\\"
+    acha    "

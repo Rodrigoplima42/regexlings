@@ -1,0 +1,5 @@
+O + aceita um fim de linha só. Qual é o mínimo aqui?
+~
+As chaves aceitam um mínimo sem máximo, como no exercício 15.
+~
+A linha certa é: padrao = r"\n{3,}"

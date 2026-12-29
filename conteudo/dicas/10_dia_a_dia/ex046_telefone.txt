@@ -1,0 +1,7 @@
+Compare cada telefone com o padrão e anote o que falta nele.
+~
+Podem faltar os dois parênteses, o espaço, o 9 e o traço. São cinco ? .
+~
+O parêntese de verdade continua com a barra, e o ? vem depois dele: \(?
+~
+A linha certa é: padrao = r"\(?\d{2}\)? ?9?\d{4}-?\d{4}"

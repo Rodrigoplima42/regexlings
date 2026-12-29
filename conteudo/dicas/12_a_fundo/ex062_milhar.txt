@@ -1,0 +1,5 @@
+O ponto que sobra está antes do primeiro algarismo do número.
+~
+Uma condição que olha para trás, sem levar nada: (?<=...)
+~
+A linha certa é: padrao = r"(?<=\d)(?=(?:\d{3})+\b)"

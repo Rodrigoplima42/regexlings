@@ -1,0 +1,7 @@
+A condição vai entre o \b e a letra.
+~
+As três palavras são um d com uma de três vogais: d[aeo]
+~
+"davi" também começa com "da". Um \b depois da vogal separa os dois casos.
+~
+A linha certa é: padrao = r"\b(?!d[aeo]\b)[a-zà-ú]"

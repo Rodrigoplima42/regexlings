@@ -1,0 +1,24 @@
+Cada ferramenta com o seu trabalho
+
+Um padrão que tenta fazer tudo fica maior a cada regra, e um dia ninguém
+mais o entende. A regex é boa em forma: o que vem antes, quantos símbolos,
+que separador. O Python é bom em valor: maior, menor, igual, existe na
+lista.
+
+    achado = re.fullmatch(r"(\d+)-(\d+)", "3-12")
+    inicio, fim = map(int, achado.groups())
+    inicio < fim    # True
+
+Nenhum padrão razoável diria se o começo de um intervalo vem antes do fim.
+
+Também vale procurar se alguém já fez o trabalho. Para endereços IP, há um
+módulo:
+
+    import ipaddress
+    ipaddress.ip_address("192.168.0.10").is_private    # True
+
+Onde se erra: comparar os grupos sem passar para int. Textos são comparados
+símbolo por símbolo, e o 9 vem depois do 1:
+
+    "9" < "10"              # False
+    int("9") < int("10")    # True

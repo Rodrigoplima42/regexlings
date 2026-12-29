@@ -1,0 +1,9 @@
+O TITULO é o do exercício 95, e o LINK, o do 97.
+~
+O PARAGRAFO de agora aceita linhas vazias. Qual repetição pede pelo menos um
+símbolo?
+~
+Ele também aceita as linhas que já viraram HTML. Uma condição logo depois do ^
+recusa as que começam com < .
+~
+O PARAGRAFO certo é: r"(?m)^(?!<)(.+)$"

@@ -1,0 +1,20 @@
+A forma e a verdade
+
+Uma regex confere se algo parece uma data. Se a data existe, é outra
+pergunta, que depende do mês e até do ano:
+
+    import calendar
+    calendar.monthrange(2026, 2)[1]    # 28
+    calendar.monthrange(2028, 2)[1]    # 29
+
+Vale a pena descrever o dia e o mês no padrão? Se você procura datas em um
+texto comum, sim: 45/99 provavelmente é outra coisa. Se vai conferir o que
+alguém digitou, um \d\d/\d\d basta, porque o módulo datetime confere tudo
+depois e ainda diz o que está errado.
+
+Onde se erra: esquecer que cada país escreve em uma ordem. 03/04 é 3 de
+abril no Brasil e 4 de março nos Estados Unidos, e nenhum padrão descobre
+qual dos dois é. Para guardar datas, use ano, mês e dia: não há dúvida, e a
+ordem alfabética é também a do tempo.
+
+    sorted(["2026-12-24", "2026-02-10"])    # ['2026-02-10', '2026-12-24']

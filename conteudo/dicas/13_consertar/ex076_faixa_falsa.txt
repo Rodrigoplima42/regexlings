@@ -1,0 +1,5 @@
+Separe em dois casos, como nos horários: os de um algarismo e o de dois.
+~
+Os de um algarismo são \d , e o de dois é só o 10.
+~
+A linha certa é: padrao = r"^(?:\d|10)$"

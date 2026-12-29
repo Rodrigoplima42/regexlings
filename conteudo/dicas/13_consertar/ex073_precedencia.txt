@@ -1,0 +1,7 @@
+De um lado está "\.jpg em qualquer lugar"; do outro, "png no fim, sem ponto".
+~
+O ponto e o $ valem para os dois. Só as extensões são alternativas.
+~
+Ponha parênteses em volta de jpg|png , deixando o ponto e o $ de fora.
+~
+A linha certa é: padrao = r"\.(?:jpg|png)$"

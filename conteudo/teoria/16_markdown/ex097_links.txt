@@ -1,0 +1,23 @@
+Trocar a ordem das peças
+
+Os grupos permitem que o texto novo tenha outra ordem e outras palavras em
+volta. O link é um bom exemplo: em Markdown, o texto vem primeiro; em HTML,
+o endereço.
+
+    padrão     (\w+)@(\w+)
+    texto      ana@casa
+    troca por  \2 de \1
+    vira       casa de ana
+
+Uma imagem em Markdown é quase igual, com um ! antes. Se o programa tratar
+os dois, a imagem vem primeiro, pelo motivo do exercício 96.
+
+Um endereço pode ter parênteses, e aí o padrão para cedo demais:
+
+    padrão  \(([^)]+)\)
+    texto   (/pão_(comida))
+    guarda  /pão_(comida
+
+Onde se erra: aceitar qualquer endereço de qualquer pessoa. Um link que
+começa com javascript: roda um programa na página de quem clicar. Um site de
+verdade só aceita os que começam com http, https e outros poucos.

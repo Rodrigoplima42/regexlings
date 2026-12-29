@@ -1,0 +1,5 @@
+O que está marcado é o que some. Os espaços em volta também deviam sumir.
+~
+Um \s* aceita zero ou mais espaços.
+~
+A linha certa é: padrao = r"\s*,\s*"

@@ -1,0 +1,25 @@
+Muitos pontos e asteriscos
+
+Cada .* a mais multiplica o trabalho. Com cinco, a regex precisa escolher
+cinco das vírgulas para servir de divisória. Em uma linha com trezentas, as
+escolhas são:
+
+    import math
+    math.comb(300, 5)    # 19582837560
+
+Quase vinte bilhões, e só para descobrir que a linha não serve. Quando a
+coluna diz que não tem vírgula, a primeira divisória é a primeira vírgula, e
+pronto.
+
+Isso vale para qualquer separador: em vez de "qualquer coisa até a barra",
+diga "tudo o que não é barra".
+
+    padrão  ^([^/]*)/([^/]*)$
+    texto   a/b
+    guarda  a | b
+
+Onde se erra: ler um CSV de verdade assim. Uma coluna pode ter uma vírgula
+dentro, se estiver entre aspas, e o módulo csv sabe disso:
+
+    import csv
+    next(csv.reader(['1,"Lima, Ana"']))    # ['1', 'Lima, Ana']

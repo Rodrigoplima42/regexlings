@@ -1,0 +1,5 @@
+O largo só pede algarismos e traços, um ou mais, em qualquer ordem.
+~
+O exato pede um traço só, e com algarismos dos dois lados.
+~
+Serve qualquer texto que quebre uma dessas regras, como "10-20-30" ou "-".

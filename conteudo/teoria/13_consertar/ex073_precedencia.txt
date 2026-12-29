@@ -1,0 +1,26 @@
+Um teste que recusa
+
+A barra em pé tem a menor força de todas, e divide tudo o que os parênteses
+não seguram. Ponha espaços na cabeça em volta dela ao ler:
+
+    padrão  ^oi|tchau$
+    texto   oi, gente
+    acha    oi
+
+É "começa com oi" ou "termina com tchau". Quem escreveu queria "é oi ou é
+tchau", e testou com "oi" e com "tchau", que passam nos dois casos.
+
+A lição vale para qualquer padrão: para cada regra, tenha um texto que a
+quebra. Se a regra é "no fim", teste com algo depois. Se é "tem ponto",
+teste sem ponto. Só os textos que devem ser recusados mostram que ele
+recusa.
+
+Onde se erra: esquecer as maiúsculas. Câmeras e programas antigos gravam
+.JPG, e um padrão só de minúsculas deixa essas fotos de fora:
+
+    padrão  \.gif$
+    texto   GATO.GIF
+    acha    nada
+    padrão  (?i)\.gif$
+    texto   GATO.GIF
+    acha    .GIF

@@ -23,6 +23,7 @@ class Situacao(Enum):
     PASSOU = auto()
     NAO_ENTENDEU = auto()  # erro de sintaxe do Python: nem começou a rodar
     PADRAO_INVALIDO = auto()  # o Python entendeu o código, mas não a regex
+    NOVO_INVALIDO = auto()  # o texto novo de uma troca pede um grupo ou um código que não existe
     CAIU = auto()  # uma exceção derrubou o programa
     FALHOU = auto()  # uma verificação do teste.py não bateu
     NAO_TERMINA = auto()  # estourou o tempo ou imprimiu sem parar
@@ -65,8 +66,9 @@ def avaliar(exercicio, fonte):
     match problema:
         case {"tipo": "falhas", "falha": falha}:
             return Resultado(Situacao.FALHOU, saida, falha=falha)
-        case {"tipo": "padrao", "mensagem": mensagem, "padrao": padrao, "posicao": posicao}:
-            return Resultado(Situacao.PADRAO_INVALIDO, saida, _no_padrao(mensagem, padrao, posicao))
+        case {"tipo": "padrao" | "novo" as tipo, "mensagem": mensagem, "padrao": padrao, "posicao": posicao}:
+            situacao = Situacao.PADRAO_INVALIDO if tipo == "padrao" else Situacao.NOVO_INVALIDO
+            return Resultado(situacao, saida, _no_padrao(mensagem, padrao, posicao))
         case {"tipo": tipo, "mensagem": mensagem, "linha": linha, "coluna": coluna}:
             situacao = Situacao.CAIU if tipo == "queda" else Situacao.NAO_ENTENDEU
             return Resultado(situacao, saida, _na_fonte(fonte, mensagem, linha, coluna))

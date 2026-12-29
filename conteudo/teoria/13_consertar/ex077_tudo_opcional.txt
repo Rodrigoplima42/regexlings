@@ -1,0 +1,24 @@
+O que não pode faltar
+
+Se todas as partes podem faltar, o padrão aceita o nada, e o nada está em
+todo lugar. A pergunta que resolve é: qual é o menor texto que deveria
+servir? Para um número, é um algarismo. Então um algarismo é obrigatório.
+
+    re.findall(r"\d*", "a1")    # ['', '1', '']
+    re.findall(r"\d+", "a1")    # ['1']
+
+Quando duas partes só fazem sentido juntas, o opcional é o par, e não cada
+uma. Aqui, os minutos nunca aparecem sem o h:
+
+    padrão  \d+(?:h\d+)?
+    texto   às 8 ou 8h30
+    acha    8, 8h30
+
+Onde se erra: deixar opcional só o sinal do meio. Com isso, o ponto final de
+uma frase entra no número:
+
+    padrão  \d+\.?\d*
+    texto   são 40.
+    acha    40.
+
+Esse engano é difícil de ver, porque o resultado parece certo na tela.

@@ -1,0 +1,9 @@
+Primeiro, faça o grupo guardar tudo o que vem depois de "notas: ".
+~
+Uma classe com algarismos, vírgula e espaço serve para a lista: ([\d, ]+)
+~
+Depois, procure os números só no que o grupo guardou, com re.findall(r"\d+",
+achado[1])
+~
+As duas linhas são: achado = re.search(r"notas: ([\d, ]+)", texto) e
+return re.findall(r"\d+", achado[1])

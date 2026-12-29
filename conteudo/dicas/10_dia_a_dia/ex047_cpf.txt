@@ -1,0 +1,7 @@
+O primeiro ponto opcional precisa ser guardado.
+~
+Ponha parênteses em volta de \.? , com o ? dentro deles.
+~
+No lugar do segundo \.? , ponha \1
+~
+A linha certa é: padrao = r"\b\d{3}(\.?)\d{3}\1\d{3}-?\d{2}\b"

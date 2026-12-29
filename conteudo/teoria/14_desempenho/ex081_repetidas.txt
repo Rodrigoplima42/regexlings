@@ -1,0 +1,23 @@
+De quantas maneiras se lê
+
+O perigo não é o tamanho do padrão, e sim a ambiguidade: haver mais de uma
+maneira de ler o mesmo texto. Com k e kk como alternativas, dois k se leem
+de 2 maneiras, três, de 3, quatro, de 5. Para sessenta:
+
+    a, b = 1, 1
+    for _ in range(59): a, b = b, a + b
+    b    # 2504730781961
+
+São dois trilhões e meio. Quando o texto serve, a primeira leitura basta, e
+ninguém percebe. Quando não serve, a regex só pode dizer "não" depois de
+tentar todas.
+
+O conserto é fazer as alternativas não se cruzarem. Uma boa conferência é
+olhar o primeiro símbolo de cada uma: se todas começam diferente, só há um
+caminho.
+
+O Python escapa de um caso sozinho: alternativas de um símbolo só, como
+\w|\d , viram uma classe. Outras linguagens podem travar com elas.
+
+Onde se erra: repetir por dentro e por fora, como em (?:\w+|\d+)+ . Ali há
+os dois problemas juntos.

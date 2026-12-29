@@ -1,0 +1,6 @@
+Troque cada .* por uma classe que recuse a vírgula.
+~
+Cada coluna fica ([^,]*) , e são cinco, separadas por vírgulas.
+~
+A linha certa é:
+padrao = r"^([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),(sim|não)$"

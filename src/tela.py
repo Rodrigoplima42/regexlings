@@ -37,6 +37,9 @@ def resultado(r):
         case Situacao.PADRAO_INVALIDO:
             print(vermelho(negrito("✗ Este padrão não é uma regex válida")))
             _erro_no_padrao(r.erro)
+        case Situacao.NOVO_INVALIDO:
+            print(vermelho(negrito("✗ O texto novo da troca tem um problema")))
+            _erro_no_padrao(r.erro)
         case Situacao.CAIU:
             print(vermelho(negrito("✗ Um erro derrubou o programa")))
             _erro(r.erro)

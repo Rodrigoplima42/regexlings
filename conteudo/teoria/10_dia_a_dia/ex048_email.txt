@@ -1,0 +1,24 @@
+O endereço que ninguém confere direito
+
+As regras oficiais dos e-mails aceitam coisas que quase ninguém viu, como
+aspas e espaços antes do @. Um padrão fiel a elas tem centenas de símbolos,
+e mesmo assim só diria que o endereço é possível, e não que ele existe.
+
+Por isso há dois usos, com exigências diferentes. Para achar e-mails em um
+texto, um padrão razoável serve. Para um cadastro, quase nada:
+
+    padrão  ^[^@\s]+@[^@\s]+$
+    texto   ana.lima@example.com
+    acha    ana.lima@example.com
+
+Nos colchetes, o ponto e o + são símbolos comuns, e o traço fica na ponta
+para não formar uma faixa, como no exercício 10.
+
+Onde se erra: aceitar o ponto em qualquer lugar depois do @. Se o e-mail
+está no fim da frase, o ponto final vai junto:
+
+    padrão  \w+@[\w.]+
+    texto   fale com ana@example.com.
+    acha    ana@example.com.
+
+Pedindo sempre um nome depois de cada ponto, isso não acontece.

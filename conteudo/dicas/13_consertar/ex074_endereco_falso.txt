@@ -1,0 +1,5 @@
+O ponto sem barra aceita qualquer símbolo.
+~
+Depois de com , diga o que pode vir: uma barra ou o fim do texto.
+~
+A linha certa é: padrao = r"^https://loja\.example\.com(?:/|$)"

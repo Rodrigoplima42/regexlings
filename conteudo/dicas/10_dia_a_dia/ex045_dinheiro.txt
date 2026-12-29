@@ -1,0 +1,7 @@
+O padrão achou o preço sem ponto. Falta aceitar os pedaços com ponto.
+~
+Troque o \d+ por de um a três algarismos, e depois um grupo que se repete.
+~
+O grupo é (?:\.\d{3})* , logo antes da vírgula.
+~
+A linha certa é: padrao = r"R\$ \d{1,3}(?:\.\d{3})*,\d{2}"

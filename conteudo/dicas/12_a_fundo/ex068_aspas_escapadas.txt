@@ -1,0 +1,8 @@
+O padrão parou na aspa que tem uma barra antes, e ela não é o fim.
+~
+Dentro das aspas, há dois casos: um símbolo comum, ou uma barra com o que vem
+depois dela.
+~
+O símbolo comum é [^"\\] e o outro caso é \\.
+~
+A linha certa é: padrao = r'"(?:[^"\\]|\\.)*"'

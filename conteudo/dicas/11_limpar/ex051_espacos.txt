@@ -1,0 +1,5 @@
+Veja nas marcas: o padrão acha um espaço de cada vez.
+~
+O padrão precisa levar todos os espaços seguidos de uma vez, com uma repetição.
+~
+A linha certa é: padrao = r" +"

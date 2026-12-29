@@ -1,0 +1,5 @@
+Do jeito que está, o grep procura uma barra em pé de verdade.
+~
+Falta uma opção, entre o grep e o padrão.
+~
+A linha certa é: comando = r"grep -E 'pão|leite' lista.txt"

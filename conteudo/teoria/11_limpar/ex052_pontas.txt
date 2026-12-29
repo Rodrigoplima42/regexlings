@@ -1,0 +1,22 @@
+Apagar pelas pontas
+
+Para tirar espaços das pontas, o Python já tem o strip, com os irmãos
+lstrip, da esquerda, e rstrip, da direita:
+
+    "  oi ".strip()     # 'oi'
+    "  oi ".rstrip()    # '  oi'
+
+A regex vale a pena quando o que sobra não é só espaço. Aqui, sai tudo o que
+não é letra nem algarismo, mas só nas pontas:
+
+    re.sub(r"^\W+|\W+$", "", "...quem é?!")    # 'quem é'
+
+Cada alternativa tem a sua ponta, e a re.sub encontra as duas, uma de cada
+vez.
+
+Onde se erra: ligar o (?m) para limpar o começo de cada linha e continuar
+com \s . Ele aceita o fim de linha, então as linhas vazias somem junto. Para
+ficar na mesma linha, use só o espaço e o tab:
+
+    re.sub(r"(?m)^\s+", "", "a\n\n  b")       # 'a\nb'
+    re.sub(r"(?m)^[ \t]+", "", "a\n\n  b")    # 'a\n\nb'
