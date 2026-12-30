@@ -32,6 +32,8 @@ editores de código e em comandos como o `grep -E`. A teoria avisa onde o JavaSc
 outras são diferentes. Não é preciso saber programar: quase sempre, só se mexe no
 padrão. Um pouco de Python aparece a partir do 36, quando as regex entram em programas.
 
+**Para ler ou imprimir:** a teoria deste curso também está em uma [apostila em PDF](https://github.com/Rodrigoplima42/buglings-curse/blob/main/pdf/apostila-regex.pdf), com desenhos. A numeração é a mesma dos exercícios.
+
 ## Como usar
 
 ```sh
